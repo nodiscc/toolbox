@@ -1,6 +1,6 @@
-[![](https://gitlab.com/nodiscc/toolbox/badges/master/pipeline.svg)](https://gitlab.com/nodiscc/toolbox/-/pipelines)
+[![](https://github.com/nodiscc/toolbox/actions/workflows/ci.yml/badge.svg)](https://github.com/nodiscc/toolbox/actions/workflows/ci.yml)
 
-APT repository: https://nodiscc.gitlab.io/toolbox/
+APT repository: https://nodiscc.github.io/toolbox/
 
 Ansible collection: [ARCHIVE/ANSIBLE-COLLECTION](ARCHIVE/ANSIBLE-COLLECTION)
 
