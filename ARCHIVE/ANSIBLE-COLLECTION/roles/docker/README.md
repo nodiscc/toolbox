@@ -2,7 +2,7 @@
 
 An Ansible Role that installs [Docker](https://www.docker.com) on Linux.
 
-This role is deprecated in favor of the [podman](https://gitlab.com/nodiscc/xsrv/-/tree/master/roles/podman) role.
+This role is deprecated in favor of the [podman](https://codeberg.org/nodiscc/xsrv/src/branch/master/roles/podman) role.
 
 ## Requirements/Dependencies/example playbook
 

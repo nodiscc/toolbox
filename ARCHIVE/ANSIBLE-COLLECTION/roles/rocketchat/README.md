@@ -2,7 +2,7 @@
 
 This role will install and configure [rocket.chat](https://rocket.chat), a self-hosted instant messaging and communication platform. 
 
-[![](https://gitlab.com/nodiscc/toolbox/-/raw/master/DOC/SCREENSHOTS/Fsb8xym.png)](https://gitlab.com/nodiscc/toolbox/-/raw/master/DOC/SCREENSHOTS/Fsb8xym.png)
+[![](https://codeberg.org/nodiscc/toolbox/raw/branch/master/DOC/SCREENSHOTS/Fsb8xym.png)](https://codeberg.org/nodiscc/toolbox/raw/branch/master/DOC/SCREENSHOTS/Fsb8xym.png)
 
 Rocket.Chat features include:
 - Public/private group chats (channels)
@@ -30,7 +30,7 @@ This role will not be maintained in the future:
 - There is no clearly defined lifecycle/EOL policy for Rocket.Chat 3.18/3.x.
 - There are unaddressed privacy/data collection issues in Rocket.Chat (https://github.com/RocketChat/Rocket.Chat/issues/17467), and proposed patches were never considered (https://github.com/RocketChat/Rocket.Chat/pull/19971).
 
-It is advised to use the [`nodiscc.xsrv.matrix`](https://gitlab.com/nodiscc/xsrv/-/tree/master/roles/matrix) role instead, or, as a simpler alternative, the [`nodiscc.xsrv.nextcloud`](https://gitlab.com/nodiscc/xsrv/-/tree/master/roles/nextcloud) with `spreed` enabled under [`nextcloud_apps`](https://gitlab.com/nodiscc/xsrv/-/blob/master/roles/nextcloud/defaults/main.yml).
+It is advised to use the [`nodiscc.xsrv.matrix`](https://codeberg.org/nodiscc/xsrv/src/branch/master/roles/matrix) role instead, or, as a simpler alternative, the [`nodiscc.xsrv.nextcloud`](https://codeberg.org/nodiscc/xsrv/src/branch/master/roles/nextcloud) with `spreed` enabled under [`nextcloud_apps`](https://codeberg.org/nodiscc/xsrv/src/branch/master/roles/nextcloud/defaults/main.yml).
 
 ## Requirements/dependencies/example playbook
 

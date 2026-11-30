@@ -1,15 +1,15 @@
 # toolbox.netdata
 
 This role will install and configure [Netdata](https://my-netdata.io/), a real-time, efficient, distributed performance and health monitoring system, and optional netdata modules/graphs:
- - [needrestart](https://gitlab.com/nodiscc/netdata-needrestart)
- - [logcount](https://gitlab.com/nodiscc/netdata-logcount)
- - [debsecan](https://gitlab.com/nodiscc/netdata-debsecan)
- - [apt](https://gitlab.com/nodiscc/netdata-apt)
+ - [needrestart](https://github.com/nodiscc/netdata-needrestart)
+ - [logcount](https://github.com/nodiscc/netdata-logcount)
+ - [debsecan](https://github.com/nodiscc/netdata-debsecan)
+ - [apt](https://github.com/nodiscc/netdata-apt)
 
-[![](https://gitlab.com/nodiscc/toolbox/-/raw/master/DOC/SCREENSHOTS/netdata-dashboard.png)](https://gitlab.com/nodiscc/toolbox/-/raw/master/DOC/SCREENSHOTS/netdata-dashboard.png)
+[![](https://codeberg.org/nodiscc/toolbox/raw/branch/master/DOC/SCREENSHOTS/netdata-dashboard.png)](https://codeberg.org/nodiscc/toolbox/raw/branch/master/DOC/SCREENSHOTS/netdata-dashboard.png)
 
 > [!WARNING]
-> Using this role is no longer recommended. Deploy the [prometheus_exporter](https://gitlab.com/nodiscc/xsrv/-/tree/master/roles/prometheus_exporter) role to all your hosts instead, and setup a [prometheus](https://gitlab.com/nodiscc/xsrv/-/tree/master/roles/prometheus) + [grafana](https://gitlab.com/nodiscc/xsrv/-/tree/master/roles/grafana) instance to collect metrics from your hosts' exporters.
+> Using this role is no longer recommended. Deploy the [prometheus_exporter](https://codeberg.org/nodiscc/xsrv/src/branch/master/roles/prometheus_exporter) role to all your hosts instead, and setup a [prometheus](https://codeberg.org/nodiscc/xsrv/src/branch/master/roles/prometheus) + [grafana](https://codeberg.org/nodiscc/xsrv/src/branch/master/roles/grafana) instance to collect metrics from your hosts' exporters.
 > - Netdata dashboard is now closed-source, proprietary software, and there is no alternative tool to exploit data returned by the netdata agent.
 > - The Netdata dashboard now imposes an arbitrary limit to the number of monitored nodes unless on a paid, monthly subscription plan.
 > - Upgrading from Netdata's previous, Free and Open-source releases silently leads to installing proprietary (since v1.41) and artifically limited (since v2.2) software.
@@ -59,7 +59,7 @@ CVE-2022-3099,
 
 ### Integration with other roles/manual configuration
 
-To install custom `httpcheck`/`x509check`/`portcheck`/`processes` module/alarm, create relevant files in `/etc/netadata/{go,python,health}.d/$module_name.conf.d/` and notify the `assemble netadata configuration` [handler](https://gitlab.com/nodiscc/xsrv/-/blob/master/roles/monitoring/handlers/main.yml) (`$module_name.conf` will be assembled from configuration fragments).
+To install custom `httpcheck`/`x509check`/`portcheck`/`processes` module/alarm, create relevant files in `/etc/netadata/{go,python,health}.d/$module_name.conf.d/` and notify the `assemble netadata configuration` [handler](https://codeberg.org/nodiscc/xsrv/src/branch/master/roles/monitoring/handlers/main.yml) (`$module_name.conf` will be assembled from configuration fragments).
 
 
 ### Uninstallation

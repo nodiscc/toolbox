@@ -27,7 +27,7 @@ rss2email_feeds:
 
 See [defaults/main.yml](defaults/main.yml) for all configuration variables.
 
-A working `sendmail` program/configuration must be installed on the system for rss2email to be able to send mail - for example using the [`nodiscc.xsrv.common`](https://gitlab.com/nodiscc/xsrv/-/tree/master/roles/common)) role (see variables named [`*msmtp*`](https://gitlab.com/nodiscc/xsrv/-/blob/master/roles/common/defaults/main.yml#L345))
+A working `sendmail` program/configuration must be installed on the system for rss2email to be able to send mail - for example using the [`nodiscc.xsrv.common`](https://codeberg.org/nodiscc/xsrv/src/branch/master/roles/common)) role (see variables named [`*msmtp*`](https://codeberg.org/nodiscc/xsrv/src/branch/master/roles/common/defaults/main.yml#L345))
 
 ## Usage
 
@@ -40,7 +40,7 @@ rss2email will run every hour at the 11th minute, fetch configured feeds, and se
 
 ### Backups
 
-See the included [rsnapshot configuration](templates/etc_rsnapshot.d_rss2email.conf.j2) for the [backup](https://gitlab.com/nodiscc/xsrv/-/tree/master/roles/backup) role.
+See the included [rsnapshot configuration](templates/etc_rsnapshot.d_rss2email.conf.j2) for the [backup](https://codeberg.org/nodiscc/xsrv/src/branch/master/roles/backup) role.
 
 ## Tags
 

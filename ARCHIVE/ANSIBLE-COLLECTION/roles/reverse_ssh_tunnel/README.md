@@ -59,6 +59,6 @@ TODO
 
 ## References/Documentation
 
-- https://github.com/nodiscc/tooblox/tree/master/ARCHIVE/ANSIBLE-COLLECTION/roles/reverse_ssh_tunnel
-- https://gitlab.com/nodiscc/toolbox/-/tree/master/ARCHIVE/ANSIBLE-COLLECTION/roles/reverse_ssh_tunnel
+- https://github.com/nodiscc/toolbox/tree/master/ARCHIVE/ANSIBLE-COLLECTION/roles/reverse_ssh_tunnel
+- https://codeberg.org/nodiscc/toolbox/tree/master/ARCHIVE/ANSIBLE-COLLECTION/roles/reverse_ssh_tunnel
 - https://stdout.root.sx/links/?searchterm=ssh

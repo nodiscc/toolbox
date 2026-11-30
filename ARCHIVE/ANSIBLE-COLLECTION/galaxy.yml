@@ -8,7 +8,7 @@ description: "Less-maintained ansible roles"
 license: "GPL-3.0-or-later"
 tags: []
 dependencies: {}
-repository: "https://gitlab.com/nodiscc/toolbox"
+repository: "https://codeberg.org/nodiscc/toolbox"
 documentation: "https://xsrv.readthedocs.io"
 homepage: "https://xsrv.readthedocs.io"
-issues: "https://gitlab.com/nodiscc/toolbox/-/issues"
+issues: "https://codeberg.org/nodiscc/toolbox/issues"

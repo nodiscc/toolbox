@@ -14,7 +14,7 @@
 - name: clone netdata-needrestart module
   git:
     dest: "/root/netdata-needrestart"
-    repo: "https://gitlab.com/nodiscc/netdata-needrestart"
+    repo: "https://github.com/nodiscc/netdata-needrestart"
     version: "1.0.3"
     accept_hostkey: yes
     force: yes # discard modified files

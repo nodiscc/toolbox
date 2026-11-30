@@ -2,7 +2,7 @@
   assert:
     quiet: yes
     that: "{{ item }}"
-    fail_msg: "One or more variables are not correctly defined. Check role documentation: https://gitlab.com/nodiscc/toolbox/-/blob/master/ARCHIVE/ANSIBLE-COLLECTION/roles/awesome_selfhosted_html/defaults/main.yml"
+    fail_msg: "One or more variables are not correctly defined. Check role documentation: https://codeberg.org/nodiscc/toolbox/blob/master/ARCHIVE/ANSIBLE-COLLECTION/roles/awesome_selfhosted_html/defaults/main.yml"
   loop:
     - awesome_selfhosted_html_fqdn is not search('CHANGEME')
     - awesome_selfhosted_html_https_mode in ['selfsigned', 'letsencrypt']
@@ -13,7 +13,7 @@
   assert:
     quiet: yes
     that: "{{ item }}"
-    fail_msg: "awesome-sysadmin: One or more variables are not correctly defined. Check role documentation: https://gitlab.com/nodiscc/toolbox/-/blob/master/ARCHIVE/ANSIBLE-COLLECTION/roles/awesome_selfhosted_html/defaults/main.yml"
+    fail_msg: "awesome-sysadmin: One or more variables are not correctly defined. Check role documentation: https://codeberg.org/nodiscc/toolbox/blob/master/ARCHIVE/ANSIBLE-COLLECTION/roles/awesome_selfhosted_html/defaults/main.yml"
   loop:
     - awesome_sysadmin == awesome_sysadmin | bool
     - awesome_sysadmin_fqdn is not search('CHANGEME')

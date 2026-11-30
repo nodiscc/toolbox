@@ -5,7 +5,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
 
-## [v0.9.0](https://github.com/nodiscc/dbu/releases/tag/v0.9.0) - UNPUBLISHED
+## [v0.9.0](https://codeberg.org/USER/REPO/releases/tag/v0.9.0) - UNPUBLISHED
 
 Description
 
@@ -24,5 +24,5 @@ Description
 
 ------------------------------------------------------------------
 
-## [v0.8.3](https://github.com/nodiscc/dbu/releases/tag/v0.8.3) - 2017-01-20
+## [v0.8.3](https://codeberg.org/USER/REPO/releases/tag/v0.8.3) - 2017-01-20
 

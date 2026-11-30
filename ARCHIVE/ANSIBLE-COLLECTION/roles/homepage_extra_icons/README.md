@@ -1,6 +1,6 @@
 # toolbox.homepage_extra_icons
 
-This role installs additional icons for the [nodiscc.xsrv.homepage](`https://gitlab.com/nodiscc/xsrv/-/tree/master/roles/homepage/`) role, which can be used in the `icon:` keys of `homepage_custom_links`.
+This role installs additional icons for the [nodiscc.xsrv.homepage](`https://codeberg.org/nodiscc/xsrv/src/branch/master/roles/homepage/`) role, which can be used in the `icon:` keys of `homepage_custom_links`.
 
 ## Requirements/dependencies/example playbook
 

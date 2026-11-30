@@ -37,7 +37,7 @@ Planarally is currently missing support for d100/percentile dice rolls https://g
 
 ### Backups
 
-See the included [rsnapshot configuration](templates/etc_rsnapshot.d_planarally.conf.j2) for the [backup](https://gitlab.com/nodiscc/xsrv/-/tree/master/roles/backup) role.
+See the included [rsnapshot configuration](templates/etc_rsnapshot.d_planarally.conf.j2) for the [backup](https://codeberg.org/nodiscc/xsrv/src/branch/master/roles/backup) role.
 
 
 ### Uninstallation

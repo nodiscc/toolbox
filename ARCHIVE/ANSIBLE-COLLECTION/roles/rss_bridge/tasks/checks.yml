@@ -2,7 +2,7 @@
   assert:
     quiet: yes
     that: "{{ item }}"
-    fail_msg: "One or more variables are not correctly defined. Check role documentation: https://gitlab.com/nodiscc/toolbox/-/tree/master/ARCHIVE/ANSIBLE-COLLECTION/roles/rss_bridge"
+    fail_msg: "One or more variables are not correctly defined. Check role documentation: https://codeberg.org/nodiscc/toolbox/tree/master/ARCHIVE/ANSIBLE-COLLECTION/roles/rss_bridge"
   loop:
     - rss_bridge_fqdn is not search('CHANGEME')
     - rss_bridge_auth_enabled == rss_bridge_auth_enabled | bool
@@ -12,7 +12,7 @@
   assert:
     quiet: yes
     that: "{{ item }}"
-    fail_msg: "One or more variables are not correctly defined. Check role documentation: https://gitlab.com/nodiscc/toolbox/-/tree/master/ARCHIVE/ANSIBLE-COLLECTION/roles/rss_bridge"
+    fail_msg: "One or more variables are not correctly defined. Check role documentation: https://codeberg.org/nodiscc/toolbox/tree/master/ARCHIVE/ANSIBLE-COLLECTION/roles/rss_bridge"
   when: rss_bridge_auth_enabled | bool
   loop:
     - rss_bridge_auth_username is not search('CHANGEME')

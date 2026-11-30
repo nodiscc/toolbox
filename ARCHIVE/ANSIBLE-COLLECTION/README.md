@@ -35,10 +35,10 @@ Less-maintained, experimental or project-specific ansible [roles](roles/).
 
 ```yaml
 # requirements.yml
-  - name: https://gitlab.com/nodiscc/xsrv.git
+  - name: https://codeberg.org/nodiscc/xsrv.git
     type: git
     version: release
-  - name: git+https://gitlab.com/nodiscc/toolbox.git#/ARCHIVE/ANSIBLE-COLLECTION/ # collection from a directory in a git repository
+  - name: git+#https://codeberg.org/nodiscc/toolbox.git#/ARCHIVE/ANSIBLE-COLLECTION/ # collection from a directory in a git repository
     type: git
     version: master
 ```

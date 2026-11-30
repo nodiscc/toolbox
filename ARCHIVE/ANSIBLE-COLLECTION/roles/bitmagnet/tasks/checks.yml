@@ -2,7 +2,7 @@
   assert:
     quiet: yes
     that: "{{ item }}"
-    fail_msg: "One or more variables are not correctly defined. Check role documentation: https://gitlab.com/nodiscc/xsrv/-/tree/master/roles/bitmagnet"
+    fail_msg: "One or more variables are not correctly defined. Check role documentation: https://codeberg.org/nodiscc/xsrv/src/branch/master/roles/bitmagnet"
   loop:
     - bitmagnet_fqdn is not search("CHANGEME")
     - bitmagnet_db_password is not search("CHANGEME")

@@ -2,7 +2,7 @@
   assert:
     quiet: yes
     that: "{{ item }}"
-    fail_msg: "One or more variables are not correctly defined. Check role documentation: https://gitlab.com/nodiscc/toolbox/-/tree/master/ARCHIVE/ANSIBLE-COLLECTION/roles/gotty"
+    fail_msg: "One or more variables are not correctly defined. Check role documentation: https://codeberg.org/nodiscc/toolbox/tree/master/ARCHIVE/ANSIBLE-COLLECTION/roles/gotty"
   loop:
     - gotty_fqdn is not search("CHANGEME")
     - gotty_auth_username is not search("CHANGEME")
@@ -23,7 +23,7 @@
 - name: check that variables are correctly defined (gotty_allowed_hosts)
   assert:
     quiet: yes
-    fail_msg: "One or more of gotty_allowed_hosts is not correctly defined. Check role documentation: https://gitlab.com/nodiscc/toolbox/-/tree/master/ARCHIVE/ANSIBLE-COLLECTION/roles/gotty"
+    fail_msg: "One or more of gotty_allowed_hosts is not correctly defined. Check role documentation: https://codeberg.org/nodiscc/toolbox/tree/master/ARCHIVE/ANSIBLE-COLLECTION/roles/gotty"
     that:
       - item | ansible.utils.ipv4
   loop: "{{ gotty_allowed_hosts }}"

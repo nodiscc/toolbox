@@ -2,7 +2,7 @@
   assert:
     quiet: yes
     that: "{{ item }}"
-    fail_msg: "One or more variables are not correctly defined. Check role documentation: https://gitlab.com/nodiscc/toolbox/-/tree/master/ARCHIVE/ANSIBLE-COLLECTION/roles/rocketchat"
+    fail_msg: "One or more variables are not correctly defined. Check role documentation: https://codeberg.org/nodiscc/toolbox/tree/master/ARCHIVE/ANSIBLE-COLLECTION/roles/rocketchat"
   loop:
     - rocketchat_docker_version is string
     - rocketchat_fqdn is not search("CHANGEME")

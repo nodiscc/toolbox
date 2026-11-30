@@ -1,10 +1,10 @@
 # toolbox.ollama
 
-> Note: this role is deprecated, use [xsrv.llamacpp](https://github.com/nodiscc/xsrv/tree/master/roles/llamacpp) instead.
+> Note: this role is deprecated, use [xsrv.llamacpp](https://codeberg.org/nodiscc/xsrv/src/branch/master/roles/llamacpp) instead.
 
 This role will install [ollama](https://ollama.com/), a tool to run [Large Language Models](https://en.wikipedia.org/wiki/Large_language_model) locally, and [ollama-ui](https://github.com/ollama-ui/ollama-ui), a simple web interface for ollama.
 
-[![](https://gitlab.com/nodiscc/toolbox/-/raw/master/DOC/SCREENSHOTS/ollama-ui.png)](https://gitlab.com/nodiscc/toolbox/-/raw/master/DOC/SCREENSHOTS/ollama-ui.png)
+[![](https://codeberg.org/nodiscc/toolbox/raw/branch/master/DOC/SCREENSHOTS/ollama-ui.png)](https://codeberg.org/nodiscc/toolbox/raw/branch/master/DOC/SCREENSHOTS/ollama-ui.png)
 
 
 ## Requirements/dependencies/example playbook
