@@ -88,10 +88,10 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git fetch origin gh-pages:gh-pages || git checkout --orphan gh-pages
           git checkout gh-pages
-          rm -rf .
-          mkdir public
-          mv public/* .
-          rmdir public 2>/dev/null || true
+          mv public/ /tmp/public
+          git rm -rf . || true
+          mv /tmp/public/* .
+          rmdir /tmp/public 2>/dev/null || true
           git add -A
           git commit -m "Publish packages [skip ci]"
           git push origin gh-pages --force
