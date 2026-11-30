@@ -86,7 +86,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git fetch origin gh-pages:gh-pages || git checkout --orphan gh-pages
+          git fetch origin gh-pages:gh-pages || {
+            git checkout --orphan gh-pages
+            git commit --allow-empty -m "Initial commit [skip ci]"
+          }
           git checkout gh-pages
           mv public/ /tmp/public
           git rm -rf . || true
