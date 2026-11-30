@@ -37,7 +37,7 @@ jobs:
       - name: build-packages
         run: cd PACKAGING/ && make
       - name: test-packages
-        run: make test_packages
+        run: cd PACKAGING/ && make test_packages
       - uses: actions/upload-artifact@v4
         with:
           name: packages
