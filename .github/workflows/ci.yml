@@ -58,6 +58,10 @@ jobs:
       - name: Install aptly
         run: sudo apt-get update && sudo apt-get install -y aptly
 
+      # Required secrets:
+      #   APTLY_GPG_PRIVATE_KEY - GPG private key for signing packages
+      #   APTLY_GPG_PASSPHRASE  - GPG key passphrase
+      #   APTLY_GPG_KEY_ID      - GPG key ID used by aptly
       - name: Configure GPG
         run: |
           echo "$APTLY_GPG_PRIVATE_KEY" | gpg --import --no-tty --batch --yes
