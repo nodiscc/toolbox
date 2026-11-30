@@ -88,7 +88,8 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git fetch origin gh-pages:gh-pages || git checkout --orphan gh-pages
           git checkout gh-pages
-          rm -rf .[!.]* ..?* *
+          rm -rf .
+          mkdir public
           mv public/* .
           rmdir public 2>/dev/null || true
           git add -A
