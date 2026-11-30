@@ -78,9 +78,9 @@ tartube:
 .PHONY: test_packages
 test_packages:
 	sudo apt-get install -qy --no-install-recommends lintian
-	mkdir -p /etc/firefox-esr/ && touch /etc/firefox-esr/firefox-esr.js
+	sudo mkdir -p /etc/firefox-esr/ && sudo touch /etc/firefox-esr/firefox-esr.js
 	lintian dist/*.deb || true
-	dpkg -i --force-depends dist/*.deb
+	sudo dpkg -i --force-depends dist/*.deb
 
 clean:
 	rm -rf build/ dist/ yt-dlp/usr/ bleachbit-cleanerml/usr/share/bleachbit/cleaners/*xml user.js/usr/share/ tipsy/usr/ ifgraph/usr/ ifgraph/lib/
