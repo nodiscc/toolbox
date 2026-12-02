@@ -2,7 +2,7 @@
 """
 Description: extract the main article text from an URL or file, or fetch comments from Reddit/Hacker News, and summarize with llama.cpp
 Requirements: python3 -m venv ~/.venv && ~/.venv/bin/pip3 install beautifulsoup4==4.14.3 git+https://github.com/buriy/python-readability@v0.8.1 html2text==2025.4.15 lxml_html_clean==0.4.5 requests==2.33.1 praw==7.8.2 markdown-it-py==4.2.0
-              llama.cpp server must be running locally at http://127.0.0.1:8033/v1
+              llama.cpp server must be running (configurable via LLAMA_SERVER in ~/.config/dashboard.yml, or --server flag)
 Usage: usage: llm-summarize [-h] [--sentences SENTENCES_NUMBER] (--url URL | --file FILE)
 """
 import argparse
@@ -327,7 +327,7 @@ def parse_args():
     input_group.add_argument('--file', dest='files', type=str, action='append', help='path to HTML file to summarize (can be specified multiple times)')
 
     parser.add_argument('--model', dest='model', type=str, default='qwen3.6-35b-a3b-coding', help='llama.cpp model to use (default qwen3.6-35b-a3b-coding)')
-    parser.add_argument('--server', dest='server', type=str, default='http://127.0.0.1:8033/v1', help='llama.cpp server URL (default http://127.0.0.1:8033/v1)')
+    parser.add_argument('--server', dest='server', type=str, default=CONFIG.get('LLAMA_SERVER', 'http://127.0.0.1:8033'), help='llama.cpp server URL')
     parser.add_argument('--prompt', dest='prompt', type=str, help='custom prompt, replaces the default summarization prompt (but still asks the LLM to only consider the information from the webpage)')
     parser.add_argument('--print-only', dest='print_only', action='store_true', help='only print the extracted plain text from the HTML, do not perform summarization')
     parser.add_argument('--list-models', dest='list_models', action='store_true', help='list available models from the server and exit')
@@ -524,6 +524,9 @@ def stream_completion(server, model, system_content, user_content, thinking=Fals
 def main():
     """Main entry point: parse arguments, extract content from URLs/files, and summarize via llama.cpp."""
     parser, args = parse_args()
+
+    # Normalize server URL: always append /v1
+    args.server = args.server.rstrip('/').removesuffix('/v1') + '/v1'
 
     if not args.list_models and not (args.urls or args.files):
         parser.error('one of --url or --file is required unless --list-models is used')
