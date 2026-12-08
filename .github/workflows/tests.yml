@@ -1,0 +1,23 @@
+name: tests
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y shellcheck python3-venv python3-pip wget make git file python3-html2text python3-bs4 python3-readability
+      - name: test-comments
+        run: make test-comments
+      - name: test-shellcheck
+        run: make test-shellcheck
+      - name: test-pylint
+        run: make test-pylint
+      - name: test-ansible-lint
+        run: make test-ansible-lint
