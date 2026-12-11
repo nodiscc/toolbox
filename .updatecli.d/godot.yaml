@@ -1,0 +1,44 @@
+name: "Update godot"
+pipelineid: bin_linux_godot
+
+sources:
+  godot:
+    name: Get latest godot version from GitHub releases
+    kind: githubrelease
+    spec:
+      owner: godotengine
+      repository: godot
+      token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
+      versionfilter:
+        kind: semver
+        pattern: '*'
+
+targets:
+  godot_url:
+    name: 'update godot to {{ source "godot" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: godot
+    disableconditions: true
+    spec:
+      file: bin-linux.urls.list
+      matchpattern: '(godotengine/godot/releases/download/)[\d.]+'
+      replacepattern: '${1}{{ source "godot" }}'
+  godot_filename:
+    name: 'update godot to {{ source "godot" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: godot
+    disableconditions: true
+    spec:
+      file: bin-linux.urls.list
+      matchpattern: '(Godot_v)[\d.]+'
+      replacepattern: '${1}{{ source "godot" }}'
+
+actions:
+  pr:
+    scmid: updatecli
+    kind: gitea/pullrequest
+    title: 'deps: update godot to {{ source "godot" }}'
+    reviewers:
+      - nodiscc
