@@ -28,9 +28,6 @@ targets:
       file: bin-linux.urls.list
       matchpattern: '(orhun/linuxwave/releases/download/v)[\d.]+'
       replacepattern: '${1}{{ source "linuxwave" }}'
-    pullrequest:
-      assignees:
-        - nodiscc
   linuxwave_filename:
     name: 'update linuxwave to {{ source "linuxwave" }}'
     kind: file
@@ -41,9 +38,6 @@ targets:
       file: bin-linux.urls.list
       matchpattern: '(linuxwave-)[\d.]+'
       replacepattern: '${1}{{ source "linuxwave" }}'
-    pullrequest:
-      assignees:
-        - nodiscc
 
 actions:
   pr:
@@ -51,4 +45,6 @@ actions:
     kind: gitea/pullrequest
     title: 'deps: update linuxwave to {{ source "linuxwave" }}'
     reviewers:
+      - nodiscc
+    assignees:
       - nodiscc

@@ -28,9 +28,6 @@ targets:
       file: bin-linux.urls.list
       matchpattern: '(vhs/releases/download/v)[\d.]+'
       replacepattern: '${1}{{ source "vhs" }}'
-    pullrequest:
-      assignees:
-        - nodiscc
   vhs_filename:
     name: 'update vhs to {{ source "vhs" }}'
     kind: file
@@ -41,9 +38,6 @@ targets:
       file: bin-linux.urls.list
       matchpattern: '(vhs_)[\d.]+'
       replacepattern: '${1}{{ source "vhs" }}'
-    pullrequest:
-      assignees:
-        - nodiscc
 
 actions:
   pr:
@@ -51,4 +45,6 @@ actions:
     kind: gitea/pullrequest
     title: 'deps: update vhs to {{ source "vhs" }}'
     reviewers:
+      - nodiscc
+    assignees:
       - nodiscc

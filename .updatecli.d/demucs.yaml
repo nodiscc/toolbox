@@ -28,9 +28,6 @@ targets:
       file: bin-linux.urls.list
       matchpattern: '(nikhilunni/demucs-rs/releases/download/v)[\d.]+'
       replacepattern: '${1}{{ source "demucs" }}'
-    pullrequest:
-      assignees:
-        - nodiscc
 
 actions:
   pr:
@@ -38,4 +35,6 @@ actions:
     kind: gitea/pullrequest
     title: 'deps: update demucs-rs to {{ source "demucs" }}'
     reviewers:
+      - nodiscc
+    assignees:
       - nodiscc

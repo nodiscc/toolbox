@@ -28,9 +28,6 @@ targets:
       file: bin-linux.urls.list
       matchpattern: '(feross/webtorrent-desktop/releases/download/v)[\d.]+'
       replacepattern: '${1}{{ source "webtorrent_desktop" }}'
-    pullrequest:
-      assignees:
-        - nodiscc
   webtorrent_desktop_filename:
     name: 'update webtorrent-desktop to {{ source "webtorrent_desktop" }}'
     kind: file
@@ -41,9 +38,6 @@ targets:
       file: bin-linux.urls.list
       matchpattern: '(webtorrent-desktop_)[\d.]+'
       replacepattern: '${1}{{ source "webtorrent_desktop" }}'
-    pullrequest:
-      assignees:
-        - nodiscc
 
 actions:
   pr:
@@ -51,4 +45,6 @@ actions:
     kind: gitea/pullrequest
     title: 'deps: update webtorrent-desktop to {{ source "webtorrent_desktop" }}'
     reviewers:
+      - nodiscc
+    assignees:
       - nodiscc

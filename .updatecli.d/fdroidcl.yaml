@@ -28,9 +28,6 @@ targets:
       file: bin-linux.urls.list
       matchpattern: '(fdroidcl/releases/download/v)[\d.]+'
       replacepattern: '${1}{{ source "fdroidcl" }}'
-    pullrequest:
-      assignees:
-        - nodiscc
   fdroidcl_filename:
     name: 'update fdroidcl to {{ source "fdroidcl" }}'
     kind: file
@@ -41,9 +38,6 @@ targets:
       file: bin-linux.urls.list
       matchpattern: '(fdroidcl_v)[\d.]+'
       replacepattern: '${1}{{ source "fdroidcl" }}'
-    pullrequest:
-      assignees:
-        - nodiscc
 
 actions:
   pr:
@@ -51,4 +45,6 @@ actions:
     kind: gitea/pullrequest
     title: 'deps: update fdroidcl to {{ source "fdroidcl" }}'
     reviewers:
+      - nodiscc
+    assignees:
       - nodiscc

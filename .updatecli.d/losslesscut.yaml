@@ -28,9 +28,6 @@ targets:
       file: bin-linux.urls.list
       matchpattern: '(mifi/lossless-cut/releases/download/v)[\d.]+'
       replacepattern: '${1}{{ source "losslesscut" }}'
-    pullrequest:
-      assignees:
-        - nodiscc
 
 actions:
   pr:
@@ -38,4 +35,6 @@ actions:
     kind: gitea/pullrequest
     title: 'deps: update lossless-cut to {{ source "losslesscut" }}'
     reviewers:
+      - nodiscc
+    assignees:
       - nodiscc

@@ -28,9 +28,6 @@ targets:
       file: bin-linux.urls.list
       matchpattern: '(codeberg.org/mikf/gallery-dl/releases/download/v)[\d.]+'
       replacepattern: '${1}{{ source "gallery_dl" }}'
-    pullrequest:
-      assignees:
-        - nodiscc
 
 actions:
   pr:
@@ -38,4 +35,6 @@ actions:
     kind: gitea/pullrequest
     title: 'deps: update gallery-dl to {{ source "gallery_dl" }}'
     reviewers:
+      - nodiscc
+    assignees:
       - nodiscc

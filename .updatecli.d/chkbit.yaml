@@ -28,9 +28,6 @@ targets:
       file: bin-linux.urls.list
       matchpattern: '(laktak/chkbit/releases/download/v)[\d.]+'
       replacepattern: '${1}{{ source "chkbit" }}'
-    pullrequest:
-      assignees:
-        - nodiscc
 
 actions:
   pr:
@@ -38,4 +35,6 @@ actions:
     kind: gitea/pullrequest
     title: 'deps: update chkbit to {{ source "chkbit" }}'
     reviewers:
+      - nodiscc
+    assignees:
       - nodiscc

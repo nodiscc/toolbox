@@ -28,9 +28,6 @@ targets:
       file: bin-linux.urls.list
       matchpattern: '(mfat/systemd-pilot/releases/download/v)[\d.]+'
       replacepattern: '${1}{{ source "systemd_pilot" }}'
-    pullrequest:
-      assignees:
-        - nodiscc
 
 actions:
   pr:
@@ -38,4 +35,6 @@ actions:
     kind: gitea/pullrequest
     title: 'deps: update systemd-pilot to {{ source "systemd_pilot" }}'
     reviewers:
+      - nodiscc
+    assignees:
       - nodiscc

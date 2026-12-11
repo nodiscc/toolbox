@@ -28,9 +28,6 @@ targets:
       file: bin-linux.urls.list
       matchpattern: '(karol-broda/snitch/releases/download/v)[\d.]+'
       replacepattern: '${1}{{ source "snitch" }}'
-    pullrequest:
-      assignees:
-        - nodiscc
   snitch_filename:
     name: 'update snitch to {{ source "snitch" }}'
     kind: file
@@ -41,9 +38,6 @@ targets:
       file: bin-linux.urls.list
       matchpattern: '(snitch_)[\d.]+'
       replacepattern: '${1}{{ source "snitch" }}'
-    pullrequest:
-      assignees:
-        - nodiscc
 
 actions:
   pr:
@@ -51,4 +45,6 @@ actions:
     kind: gitea/pullrequest
     title: 'deps: update snitch to {{ source "snitch" }}'
     reviewers:
+      - nodiscc
+    assignees:
       - nodiscc

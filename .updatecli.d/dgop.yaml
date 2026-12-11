@@ -28,9 +28,6 @@ targets:
       file: bin-linux.urls.list
       matchpattern: '(AvengeMedia/dgop/releases/download/v)[\d.]+'
       replacepattern: '${1}{{ source "dgop" }}'
-    pullrequest:
-      assignees:
-        - nodiscc
 
 actions:
   pr:
@@ -38,4 +35,6 @@ actions:
     kind: gitea/pullrequest
     title: 'deps: update dgop to {{ source "dgop" }}'
     reviewers:
+      - nodiscc
+    assignees:
       - nodiscc

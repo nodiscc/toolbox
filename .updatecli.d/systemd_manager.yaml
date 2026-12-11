@@ -28,9 +28,6 @@ targets:
       file: bin-linux.urls.list
       matchpattern: '(matheus-git/systemd-manager-tui/releases/download/v)[\d.]+'
       replacepattern: '${1}{{ source "systemd_manager" }}'
-    pullrequest:
-      assignees:
-        - nodiscc
 
 actions:
   pr:
@@ -38,4 +35,6 @@ actions:
     kind: gitea/pullrequest
     title: 'deps: update systemd-manager-tui to {{ source "systemd_manager" }}'
     reviewers:
+      - nodiscc
+    assignees:
       - nodiscc

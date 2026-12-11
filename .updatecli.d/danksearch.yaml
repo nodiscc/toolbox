@@ -28,9 +28,6 @@ targets:
       file: bin-linux.urls.list
       matchpattern: '(AvengeMedia/danksearch/releases/download/v)[\d.]+'
       replacepattern: '${1}{{ source "danksearch" }}'
-    pullrequest:
-      assignees:
-        - nodiscc
 
 actions:
   pr:
@@ -38,4 +35,6 @@ actions:
     kind: gitea/pullrequest
     title: 'deps: update danksearch to {{ source "danksearch" }}'
     reviewers:
+      - nodiscc
+    assignees:
       - nodiscc
