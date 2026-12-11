@@ -36,7 +36,7 @@ targets:
     disableconditions: true
     spec:
       file: bin-linux.urls.list
-      matchpattern: '(skippy-xd-)[\d.]+'
+      matchpattern: '(skippy-xd_)[\d.-]+'
       replacepattern: '${1}{{ source "skippy_xd" }}'
 
 actions:
