@@ -1,0 +1,34 @@
+name: "Update joal"
+pipelineid: bin_linux_joal
+
+sources:
+  joal:
+    name: Get latest joal version from GitHub releases
+    kind: githubrelease
+    spec:
+      owner: anthonyraymond
+      repository: joal
+      token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
+      versionfilter:
+        kind: semver
+        pattern: '*'
+
+targets:
+  joal_url:
+    name: 'update joal to {{ source "joal" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: joal
+    disableconditions: true
+    spec:
+      file: bin-linux.urls.list
+      matchpattern: '(anthonyraymond/joal/releases/download/)[\d.]+'
+      replacepattern: '${1}{{ source "joal" }}'
+
+actions:
+  pr:
+    scmid: updatecli
+    kind: gitea/pullrequest
+    title: 'deps: update joal to {{ source "joal" }}'
+    reviewers:
+      - nodiscc
