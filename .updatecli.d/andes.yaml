@@ -1,0 +1,48 @@
+name: "Update andes"
+pipelineid: bin_linux_andes
+
+sources:
+  andes:
+    name: Get latest andes version from GitHub releases
+    kind: githubrelease
+    spec:
+      owner: artfwo
+      repository: andes
+      token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
+      versionfilter:
+        kind: semver
+        pattern: '*'
+    transformers:
+      - findsubmatch:
+          pattern: 'v(\d+\.\d+)'
+          captureindex: 1
+
+targets:
+  andes_url:
+    name: 'update andes to {{ source "andes" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: andes
+    disableconditions: true
+    spec:
+      file: bin-linux.urls.list
+      matchpattern: '(artfwo/andes/releases/download/v)[\d.]+'
+      replacepattern: '${1}{{ source "andes" }}'
+  andes_filename:
+    name: 'update andes to {{ source "andes" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: andes
+    disableconditions: true
+    spec:
+      file: bin-linux.urls.list
+      matchpattern: '(Andes1-)[\d.]+'
+      replacepattern: '${1}{{ source "andes" }}'
+
+actions:
+  pr:
+    scmid: updatecli
+    kind: gitea/pullrequest
+    title: 'deps: update andes to {{ source "andes" }}'
+    reviewers:
+      - nodiscc
