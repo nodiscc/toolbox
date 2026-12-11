@@ -1,0 +1,44 @@
+name: "Update Ulauncher"
+pipelineid: bin_linux_ulauncher
+
+sources:
+  ulauncher:
+    name: Get latest Ulauncher version from GitHub releases
+    kind: githubrelease
+    spec:
+      owner: Ulauncher
+      repository: Ulauncher
+      token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
+      versionfilter:
+        kind: semver
+        pattern: '*'
+
+targets:
+  ulauncher_url:
+    name: 'update Ulauncher to {{ source "ulauncher" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: ulauncher
+    disableconditions: true
+    spec:
+      file: bin-linux.urls.list
+      matchpattern: '(Ulauncher/Ulauncher/releases/download/)[\d.]+'
+      replacepattern: '${1}{{ source "ulauncher" }}'
+  ulauncher_filename:
+    name: 'update Ulauncher to {{ source "ulauncher" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: ulauncher
+    disableconditions: true
+    spec:
+      file: bin-linux.urls.list
+      matchpattern: '(ulauncher_)[\d.]+'
+      replacepattern: '${1}{{ source "ulauncher" }}'
+
+actions:
+  pr:
+    scmid: updatecli
+    kind: gitea/pullrequest
+    title: 'deps: update Ulauncher to {{ source "ulauncher" }}'
+    reviewers:
+      - nodiscc
