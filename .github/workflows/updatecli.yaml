@@ -25,4 +25,4 @@ jobs:
       - name: Run updatecli
         run: make test_updatecli
         env:
-          UPDATECLI_GITHUB_TOKEN: ${{ secrets.UPDATECLI_TOKEN }}
+          UPDATECLI_TOKEN: ${{ secrets.UPDATECLI_TOKEN }}

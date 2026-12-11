@@ -1,11 +1,12 @@
 scms:
   updatecli:
-    kind: github
+    kind: gitea
     spec:
       branch: master
-      owner: nodiscc
-      repository: toolbox
-      token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
+      url: {{ requiredEnv "GITEA_SERVER" }}
+      owner: {{ requiredEnv "GITEA_REPOSITORY" | splitList "/" | first }}
+      repository: {{ requiredEnv "GITEA_REPOSITORY" | splitList "/" | last }}
+      token: {{ requiredEnv "UPDATECLI_TOKEN" }}
       commitmessage:
         type: deps
         hidecredit: true
