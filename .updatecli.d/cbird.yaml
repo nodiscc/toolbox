@@ -1,0 +1,48 @@
+name: "Update cbird"
+pipelineid: bin_linux_cbird
+
+sources:
+  cbird:
+    name: Get latest cbird version from GitHub releases
+    kind: githubrelease
+    spec:
+      owner: scrubbbbs
+      repository: cbird
+      token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
+      versionfilter:
+        kind: semver
+        pattern: '*'
+    transformers:
+      - findsubmatch:
+          pattern: 'v(\d+\.\d+\.\d+)'
+          captureindex: 1
+
+targets:
+  cbird_url:
+    name: 'update cbird URL to {{ source "cbird" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: cbird
+    disableconditions: true
+    spec:
+      file: bin-linux.urls.list
+      matchpattern: '(scrubbbbs/cbird/releases/download/v)[\d.]+'
+      replacepattern: '${1}{{ source "cbird" }}'
+  cbird_filename:
+    name: 'update cbird filename to {{ source "cbird" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: cbird
+    disableconditions: true
+    spec:
+      file: bin-linux.urls.list
+      matchpattern: '(cbird-linux-)[\d.]+'
+      replacepattern: '${1}{{ source "cbird" }}'
+
+actions:
+  pr:
+    scmid: updatecli
+    kind: gitea/pullrequest
+    title: 'deps: update cbird to {{ source "cbird" }}'
+    reviewers:
+      - nodiscc

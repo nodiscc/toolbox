@@ -1,0 +1,48 @@
+name: "Update snitch"
+pipelineid: bin_linux_snitch
+
+sources:
+  snitch:
+    name: Get latest snitch version from GitHub releases
+    kind: githubrelease
+    spec:
+      owner: karol-broda
+      repository: snitch
+      token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
+      versionfilter:
+        kind: semver
+        pattern: '*'
+    transformers:
+      - findsubmatch:
+          pattern: 'v(\d+\.\d+\.\d+)'
+          captureindex: 1
+
+targets:
+  snitch_url:
+    name: 'update snitch URL to {{ source "snitch" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: snitch
+    disableconditions: true
+    spec:
+      file: bin-linux.urls.list
+      matchpattern: '(karol-broda/snitch/releases/download/v)[\d.]+'
+      replacepattern: '${1}{{ source "snitch" }}'
+  snitch_filename:
+    name: 'update snitch filename to {{ source "snitch" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: snitch
+    disableconditions: true
+    spec:
+      file: bin-linux.urls.list
+      matchpattern: '(snitch_)[\d.]+'
+      replacepattern: '${1}{{ source "snitch" }}'
+
+actions:
+  pr:
+    scmid: updatecli
+    kind: gitea/pullrequest
+    title: 'deps: update snitch to {{ source "snitch" }}'
+    reviewers:
+      - nodiscc

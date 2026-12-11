@@ -1,0 +1,48 @@
+name: "Update upscayl"
+pipelineid: bin_linux_upscayl
+
+sources:
+  upscayl:
+    name: Get latest upscayl version from GitHub releases
+    kind: githubrelease
+    spec:
+      owner: upscayl
+      repository: upscayl
+      token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
+      versionfilter:
+        kind: semver
+        pattern: '*'
+    transformers:
+      - findsubmatch:
+          pattern: 'v(\d+\.\d+\.\d+)'
+          captureindex: 1
+
+targets:
+  upscayl_url:
+    name: 'update upscayl URL to {{ source "upscayl" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: upscayl
+    disableconditions: true
+    spec:
+      file: bin-linux.urls.list
+      matchpattern: '(upscayl/releases/download/v)[\d.]+'
+      replacepattern: '${1}{{ source "upscayl" }}'
+  upscayl_filename:
+    name: 'update upscayl filename to {{ source "upscayl" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: upscayl
+    disableconditions: true
+    spec:
+      file: bin-linux.urls.list
+      matchpattern: '(upscayl-)[\d.]+'
+      replacepattern: '${1}{{ source "upscayl" }}'
+
+actions:
+  pr:
+    scmid: updatecli
+    kind: gitea/pullrequest
+    title: 'deps: update upscayl to {{ source "upscayl" }}'
+    reviewers:
+      - nodiscc

@@ -1,0 +1,38 @@
+name: "Update chkbit"
+pipelineid: bin_linux_chkbit
+
+sources:
+  chkbit:
+    name: Get latest chkbit version from GitHub releases
+    kind: githubrelease
+    spec:
+      owner: laktak
+      repository: chkbit
+      token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
+      versionfilter:
+        kind: semver
+        pattern: '*'
+    transformers:
+      - findsubmatch:
+          pattern: 'v(\d+\.\d+\.\d+)'
+          captureindex: 1
+
+targets:
+  chkbit_url:
+    name: 'update chkbit URL to {{ source "chkbit" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: chkbit
+    disableconditions: true
+    spec:
+      file: bin-linux.urls.list
+      matchpattern: '(laktak/chkbit/releases/download/v)[\d.]+'
+      replacepattern: '${1}{{ source "chkbit" }}'
+
+actions:
+  pr:
+    scmid: updatecli
+    kind: gitea/pullrequest
+    title: 'deps: update chkbit to {{ source "chkbit" }}'
+    reviewers:
+      - nodiscc

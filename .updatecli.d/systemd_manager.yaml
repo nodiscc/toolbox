@@ -1,0 +1,38 @@
+name: "Update systemd-manager-tui"
+pipelineid: bin_linux_systemd_manager
+
+sources:
+  systemd_manager:
+    name: Get latest systemd-manager-tui version from GitHub releases
+    kind: githubrelease
+    spec:
+      owner: matheus-git
+      repository: systemd-manager-tui
+      token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
+      versionfilter:
+        kind: semver
+        pattern: '*'
+    transformers:
+      - findsubmatch:
+          pattern: 'v(\d+\.\d+\.\d+)'
+          captureindex: 1
+
+targets:
+  systemd_manager_url:
+    name: 'update systemd-manager-tui URL to {{ source "systemd_manager" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: systemd_manager
+    disableconditions: true
+    spec:
+      file: bin-linux.urls.list
+      matchpattern: '(matheus-git/systemd-manager-tui/releases/download/v)[\d.]+'
+      replacepattern: '${1}{{ source "systemd_manager" }}'
+
+actions:
+  pr:
+    scmid: updatecli
+    kind: gitea/pullrequest
+    title: 'deps: update systemd-manager-tui to {{ source "systemd_manager" }}'
+    reviewers:
+      - nodiscc

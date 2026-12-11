@@ -1,0 +1,48 @@
+name: "Update fdroidcl"
+pipelineid: bin_linux_fdroidcl
+
+sources:
+  fdroidcl:
+    name: Get latest fdroidcl version from GitHub releases
+    kind: githubrelease
+    spec:
+      owner: Hoverth
+      repository: fdroidcl
+      token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
+      versionfilter:
+        kind: semver
+        pattern: '*'
+    transformers:
+      - findsubmatch:
+          pattern: 'v(\d+\.\d+\.\d+)'
+          captureindex: 1
+
+targets:
+  fdroidcl_url:
+    name: 'update fdroidcl URL to {{ source "fdroidcl" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: fdroidcl
+    disableconditions: true
+    spec:
+      file: bin-linux.urls.list
+      matchpattern: '(fdroidcl/releases/download/v)[\d.]+'
+      replacepattern: '${1}{{ source "fdroidcl" }}'
+  fdroidcl_filename:
+    name: 'update fdroidcl filename to {{ source "fdroidcl" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: fdroidcl
+    disableconditions: true
+    spec:
+      file: bin-linux.urls.list
+      matchpattern: '(fdroidcl_v)[\d.]+'
+      replacepattern: '${1}{{ source "fdroidcl" }}'
+
+actions:
+  pr:
+    scmid: updatecli
+    kind: gitea/pullrequest
+    title: 'deps: update fdroidcl to {{ source "fdroidcl" }}'
+    reviewers:
+      - nodiscc

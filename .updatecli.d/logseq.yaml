@@ -1,0 +1,44 @@
+name: "Update logseq"
+pipelineid: bin_linux_logseq
+
+sources:
+  logseq:
+    name: Get latest logseq version from GitHub releases
+    kind: githubrelease
+    spec:
+      owner: logseq
+      repository: logseq
+      token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
+      versionfilter:
+        kind: semver
+        pattern: '*'
+
+targets:
+  logseq_url:
+    name: 'update logseq URL to {{ source "logseq" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: logseq
+    disableconditions: true
+    spec:
+      file: bin-linux.urls.list
+      matchpattern: '(logseq/releases/download/)[\d.]+'
+      replacepattern: '${1}{{ source "logseq" }}'
+  logseq_filename:
+    name: 'update logseq filename to {{ source "logseq" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: logseq
+    disableconditions: true
+    spec:
+      file: bin-linux.urls.list
+      matchpattern: '(Logseq-linux-x64-)[\d.]+'
+      replacepattern: '${1}{{ source "logseq" }}'
+
+actions:
+  pr:
+    scmid: updatecli
+    kind: gitea/pullrequest
+    title: 'deps: update logseq to {{ source "logseq" }}'
+    reviewers:
+      - nodiscc

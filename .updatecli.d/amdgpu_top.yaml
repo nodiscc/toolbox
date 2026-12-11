@@ -1,0 +1,48 @@
+name: "Update amdgpu_top"
+pipelineid: bin_linux_amdgpu_top
+
+sources:
+  amdgpu_top:
+    name: Get latest amdgpu_top version from GitHub releases
+    kind: githubrelease
+    spec:
+      owner: Umio-Yasuno
+      repository: amdgpu_top
+      token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
+      versionfilter:
+        kind: semver
+        pattern: '*'
+    transformers:
+      - findsubmatch:
+          pattern: 'v(\d+\.\d+\.\d+)'
+          captureindex: 1
+
+targets:
+  amdgpu_top_url:
+    name: 'update amdgpu_top URL to {{ source "amdgpu_top" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: amdgpu_top
+    disableconditions: true
+    spec:
+      file: bin-linux.urls.list
+      matchpattern: '(amdgpu_top/releases/download/v)[\d.]+'
+      replacepattern: '${1}{{ source "amdgpu_top" }}'
+  amdgpu_top_filename:
+    name: 'update amdgpu_top filename to {{ source "amdgpu_top" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: amdgpu_top
+    disableconditions: true
+    spec:
+      file: bin-linux.urls.list
+      matchpattern: '(amdgpu_top-)[\d.]+'
+      replacepattern: '${1}{{ source "amdgpu_top" }}'
+
+actions:
+  pr:
+    scmid: updatecli
+    kind: gitea/pullrequest
+    title: 'deps: update amdgpu_top to {{ source "amdgpu_top" }}'
+    reviewers:
+      - nodiscc

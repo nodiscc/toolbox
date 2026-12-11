@@ -1,0 +1,38 @@
+name: "Update dgop"
+pipelineid: bin_linux_dgop
+
+sources:
+  dgop:
+    name: Get latest dgop version from GitHub releases
+    kind: githubrelease
+    spec:
+      owner: AvengeMedia
+      repository: dgop
+      token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
+      versionfilter:
+        kind: semver
+        pattern: '*'
+    transformers:
+      - findsubmatch:
+          pattern: 'v(\d+\.\d+\.\d+)'
+          captureindex: 1
+
+targets:
+  dgop_url:
+    name: 'update dgop URL to {{ source "dgop" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: dgop
+    disableconditions: true
+    spec:
+      file: bin-linux.urls.list
+      matchpattern: '(AvengeMedia/dgop/releases/download/v)[\d.]+'
+      replacepattern: '${1}{{ source "dgop" }}'
+
+actions:
+  pr:
+    scmid: updatecli
+    kind: gitea/pullrequest
+    title: 'deps: update dgop to {{ source "dgop" }}'
+    reviewers:
+      - nodiscc

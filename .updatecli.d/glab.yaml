@@ -1,0 +1,48 @@
+name: "Update glab"
+pipelineid: bin_linux_glab
+
+sources:
+  glab:
+    name: Get latest glab version from GitHub releases
+    kind: githubrelease
+    spec:
+      owner: profclems
+      repository: glab
+      token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
+      versionfilter:
+        kind: semver
+        pattern: '*'
+    transformers:
+      - findsubmatch:
+          pattern: 'v(\d+\.\d+\.\d+)'
+          captureindex: 1
+
+targets:
+  glab_url:
+    name: 'update glab URL to {{ source "glab" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: glab
+    disableconditions: true
+    spec:
+      file: bin-linux.urls.list
+      matchpattern: '(glab/releases/download/v)[\d.]+'
+      replacepattern: '${1}{{ source "glab" }}'
+  glab_filename:
+    name: 'update glab filename to {{ source "glab" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: glab
+    disableconditions: true
+    spec:
+      file: bin-linux.urls.list
+      matchpattern: '(glab_)[\d.]+'
+      replacepattern: '${1}{{ source "glab" }}'
+
+actions:
+  pr:
+    scmid: updatecli
+    kind: gitea/pullrequest
+    title: 'deps: update glab to {{ source "glab" }}'
+    reviewers:
+      - nodiscc

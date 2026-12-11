@@ -1,0 +1,38 @@
+name: "Update demucs-rs"
+pipelineid: bin_linux_demucs
+
+sources:
+  demucs:
+    name: Get latest demucs-rs version from GitHub releases
+    kind: githubrelease
+    spec:
+      owner: nikhilunni
+      repository: demucs-rs
+      token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
+      versionfilter:
+        kind: semver
+        pattern: '*'
+    transformers:
+      - findsubmatch:
+          pattern: 'v(\d+\.\d+\.\d+)'
+          captureindex: 1
+
+targets:
+  demucs_url:
+    name: 'update demucs-rs URL to {{ source "demucs" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: demucs
+    disableconditions: true
+    spec:
+      file: bin-linux.urls.list
+      matchpattern: '(nikhilunni/demucs-rs/releases/download/v)[\d.]+'
+      replacepattern: '${1}{{ source "demucs" }}'
+
+actions:
+  pr:
+    scmid: updatecli
+    kind: gitea/pullrequest
+    title: 'deps: update demucs-rs to {{ source "demucs" }}'
+    reviewers:
+      - nodiscc

@@ -1,0 +1,38 @@
+name: "Update lossless-cut"
+pipelineid: bin_linux_losslesscut
+
+sources:
+  losslesscut:
+    name: Get latest lossless-cut version from GitHub releases
+    kind: githubrelease
+    spec:
+      owner: mifi
+      repository: lossless-cut
+      token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
+      versionfilter:
+        kind: semver
+        pattern: '*'
+    transformers:
+      - findsubmatch:
+          pattern: 'v(\d+\.\d+\.\d+)'
+          captureindex: 1
+
+targets:
+  losslesscut_url:
+    name: 'update lossless-cut URL to {{ source "losslesscut" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: losslesscut
+    disableconditions: true
+    spec:
+      file: bin-linux.urls.list
+      matchpattern: '(mifi/lossless-cut/releases/download/v)[\d.]+'
+      replacepattern: '${1}{{ source "losslesscut" }}'
+
+actions:
+  pr:
+    scmid: updatecli
+    kind: gitea/pullrequest
+    title: 'deps: update lossless-cut to {{ source "losslesscut" }}'
+    reviewers:
+      - nodiscc

@@ -1,0 +1,48 @@
+name: "Update starcharts"
+pipelineid: bin_linux_starcharts
+
+sources:
+  starcharts:
+    name: Get latest starcharts version from GitHub releases
+    kind: githubrelease
+    spec:
+      owner: caarlos0
+      repository: starcharts
+      token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
+      versionfilter:
+        kind: semver
+        pattern: '*'
+    transformers:
+      - findsubmatch:
+          pattern: 'v(\d+\.\d+\.\d+)'
+          captureindex: 1
+
+targets:
+  starcharts_url:
+    name: 'update starcharts URL to {{ source "starcharts" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: starcharts
+    disableconditions: true
+    spec:
+      file: bin-linux.urls.list
+      matchpattern: '(caarlos0/starcharts/releases/download/v)[\d.]+'
+      replacepattern: '${1}{{ source "starcharts" }}'
+  starcharts_filename:
+    name: 'update starcharts filename to {{ source "starcharts" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: starcharts
+    disableconditions: true
+    spec:
+      file: bin-linux.urls.list
+      matchpattern: '(starcharts_)[\d.]+'
+      replacepattern: '${1}{{ source "starcharts" }}'
+
+actions:
+  pr:
+    scmid: updatecli
+    kind: gitea/pullrequest
+    title: 'deps: update starcharts to {{ source "starcharts" }}'
+    reviewers:
+      - nodiscc

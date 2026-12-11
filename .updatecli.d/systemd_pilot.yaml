@@ -1,0 +1,38 @@
+name: "Update systemd-pilot"
+pipelineid: bin_linux_systemd_pilot
+
+sources:
+  systemd_pilot:
+    name: Get latest systemd-pilot version from GitHub releases
+    kind: githubrelease
+    spec:
+      owner: mfat
+      repository: systemd-pilot
+      token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
+      versionfilter:
+        kind: semver
+        pattern: '*'
+    transformers:
+      - findsubmatch:
+          pattern: 'v(\d+\.\d+\.\d+)'
+          captureindex: 1
+
+targets:
+  systemd_pilot_url:
+    name: 'update systemd-pilot URL to {{ source "systemd_pilot" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: systemd_pilot
+    disableconditions: true
+    spec:
+      file: bin-linux.urls.list
+      matchpattern: '(mfat/systemd-pilot/releases/download/v)[\d.]+'
+      replacepattern: '${1}{{ source "systemd_pilot" }}'
+
+actions:
+  pr:
+    scmid: updatecli
+    kind: gitea/pullrequest
+    title: 'deps: update systemd-pilot to {{ source "systemd_pilot" }}'
+    reviewers:
+      - nodiscc

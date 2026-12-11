@@ -1,0 +1,48 @@
+name: "Update linuxwave"
+pipelineid: bin_linux_linuxwave
+
+sources:
+  linuxwave:
+    name: Get latest linuxwave version from GitHub releases
+    kind: githubrelease
+    spec:
+      owner: orhun
+      repository: linuxwave
+      token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
+      versionfilter:
+        kind: semver
+        pattern: '*'
+    transformers:
+      - findsubmatch:
+          pattern: 'v(\d+\.\d+\.\d+)'
+          captureindex: 1
+
+targets:
+  linuxwave_url:
+    name: 'update linuxwave URL to {{ source "linuxwave" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: linuxwave
+    disableconditions: true
+    spec:
+      file: bin-linux.urls.list
+      matchpattern: '(orhun/linuxwave/releases/download/v)[\d.]+'
+      replacepattern: '${1}{{ source "linuxwave" }}'
+  linuxwave_filename:
+    name: 'update linuxwave filename to {{ source "linuxwave" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: linuxwave
+    disableconditions: true
+    spec:
+      file: bin-linux.urls.list
+      matchpattern: '(linuxwave-)[\d.]+'
+      replacepattern: '${1}{{ source "linuxwave" }}'
+
+actions:
+  pr:
+    scmid: updatecli
+    kind: gitea/pullrequest
+    title: 'deps: update linuxwave to {{ source "linuxwave" }}'
+    reviewers:
+      - nodiscc
