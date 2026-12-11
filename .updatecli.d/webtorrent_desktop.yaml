@@ -1,0 +1,48 @@
+name: "Update webtorrent-desktop"
+pipelineid: bin_linux_webtorrent_desktop
+
+sources:
+  webtorrent_desktop:
+    name: Get latest webtorrent-desktop version from GitHub releases
+    kind: githubrelease
+    spec:
+      owner: feross
+      repository: webtorrent-desktop
+      token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
+      versionfilter:
+        kind: semver
+        pattern: '*'
+    transformers:
+      - findsubmatch:
+          pattern: 'v(\d+\.\d+\.\d+)'
+          captureindex: 1
+
+targets:
+  webtorrent_desktop_url:
+    name: 'update webtorrent-desktop to {{ source "webtorrent_desktop" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: webtorrent_desktop
+    disableconditions: true
+    spec:
+      file: bin-linux.urls.list
+      matchpattern: '(feross/webtorrent-desktop/releases/download/v)[\d.]+'
+      replacepattern: '${1}{{ source "webtorrent_desktop" }}'
+  webtorrent_desktop_filename:
+    name: 'update webtorrent-desktop to {{ source "webtorrent_desktop" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: webtorrent_desktop
+    disableconditions: true
+    spec:
+      file: bin-linux.urls.list
+      matchpattern: '(webtorrent-desktop_)[\d.]+'
+      replacepattern: '${1}{{ source "webtorrent_desktop" }}'
+
+actions:
+  pr:
+    scmid: updatecli
+    kind: gitea/pullrequest
+    title: 'deps: update webtorrent-desktop to {{ source "webtorrent_desktop" }}'
+    reviewers:
+      - nodiscc
