@@ -1,0 +1,48 @@
+name: "Update adminer"
+pipelineid: bin_linux_adminer
+
+sources:
+  adminer:
+    name: Get latest adminer version from GitHub releases
+    kind: githubrelease
+    spec:
+      owner: vrana
+      repository: adminer
+      token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
+      versionfilter:
+        kind: semver
+        pattern: '*'
+    transformers:
+      - findsubmatch:
+          pattern: 'v(\d+\.\d+\.\d+)'
+          captureindex: 1
+
+targets:
+  adminer_url:
+    name: 'update adminer to {{ source "adminer" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: adminer
+    disableconditions: true
+    spec:
+      file: bin-linux.urls.list
+      matchpattern: '(vrana/adminer/releases/download/v)[\d.]+'
+      replacepattern: '${1}{{ source "adminer" }}'
+  adminer_filename:
+    name: 'update adminer to {{ source "adminer" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: adminer
+    disableconditions: true
+    spec:
+      file: bin-linux.urls.list
+      matchpattern: '(adminer-)[\d.]+'
+      replacepattern: '${1}{{ source "adminer" }}'
+
+actions:
+  pr:
+    scmid: updatecli
+    kind: gitea/pullrequest
+    title: 'deps: update adminer to {{ source "adminer" }}'
+    reviewers:
+      - nodiscc
