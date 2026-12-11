@@ -1,0 +1,38 @@
+name: "Update gallery-dl"
+pipelineid: bin_linux_gallery_dl
+
+sources:
+  gallery_dl:
+    name: Get latest gallery-dl version from Codeberg releases
+    kind: githubrelease
+    spec:
+      owner: mikf
+      repository: gallery-dl
+      apiurl: https://codeberg.org/api/v1
+      versionfilter:
+        kind: semver
+        pattern: '*'
+    transformers:
+      - findsubmatch:
+          pattern: 'v(\d+\.\d+\.\d+)'
+          captureindex: 1
+
+targets:
+  gallery_dl_url:
+    name: 'update gallery-dl to {{ source "gallery_dl" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: gallery_dl
+    disableconditions: true
+    spec:
+      file: bin-linux.urls.list
+      matchpattern: '(codeberg.org/mikf/gallery-dl/releases/download/v)[\d.]+'
+      replacepattern: '${1}{{ source "gallery_dl" }}'
+
+actions:
+  pr:
+    scmid: updatecli
+    kind: gitea/pullrequest
+    title: 'deps: update gallery-dl to {{ source "gallery_dl" }}'
+    reviewers:
+      - nodiscc
