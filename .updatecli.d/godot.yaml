@@ -10,8 +10,7 @@ sources:
       repository: godot
       token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
       versionfilter:
-        kind: semver
-        pattern: '*'
+        kind: latest
 
 targets:
   godot_url:
@@ -22,7 +21,7 @@ targets:
     disableconditions: true
     spec:
       file: bin-linux.urls.list
-      matchpattern: '(godotengine/godot/releases/download/)[\d.]+'
+      matchpattern: '(godotengine/godot/releases/download/)[\d.-]+'
       replacepattern: '${1}{{ source "godot" }}'
   godot_filename:
     name: 'update godot to {{ source "godot" }}'
@@ -32,7 +31,7 @@ targets:
     disableconditions: true
     spec:
       file: bin-linux.urls.list
-      matchpattern: '(Godot_v)[\d.]+'
+      matchpattern: '(Godot_v)[\d.-]+'
       replacepattern: '${1}{{ source "godot" }}'
 
 actions:
