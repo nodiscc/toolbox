@@ -1,0 +1,48 @@
+name: "Update dungeon-revealer"
+pipelineid: bin_linux_dungeon_revealer
+
+sources:
+  dungeon_revealer:
+    name: Get latest dungeon-revealer version from GitHub releases
+    kind: githubrelease
+    spec:
+      owner: dungeon-revealer
+      repository: dungeon-revealer
+      token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
+      versionfilter:
+        kind: semver
+        pattern: '*'
+    transformers:
+      - findsubmatch:
+          pattern: 'v(\d+\.\d+\.\d+)'
+          captureindex: 1
+
+targets:
+  dungeon_revealer_url:
+    name: 'update dungeon-revealer to {{ source "dungeon_revealer" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: dungeon_revealer
+    disableconditions: true
+    spec:
+      file: bin-linux.urls.list
+      matchpattern: '(dungeon-revealer/dungeon-revealer/releases/download/v)[\d.]+'
+      replacepattern: '${1}{{ source "dungeon_revealer" }}'
+  dungeon_revealer_filename:
+    name: 'update dungeon-revealer to {{ source "dungeon_revealer" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: dungeon_revealer
+    disableconditions: true
+    spec:
+      file: bin-linux.urls.list
+      matchpattern: '(dungeon-revealer-linux-x64-v)[\d.]+'
+      replacepattern: '${1}{{ source "dungeon_revealer" }}'
+
+actions:
+  pr:
+    scmid: updatecli
+    kind: gitea/pullrequest
+    title: 'deps: update dungeon-revealer to {{ source "dungeon_revealer" }}'
+    reviewers:
+      - nodiscc
