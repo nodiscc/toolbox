@@ -1,0 +1,28 @@
+name: "Update yt-dlp"
+pipelineid: packaging_yt_dlp
+
+sources:
+  yt-dlp:
+    name: Get latest yt-dlp version from GitHub releases
+    kind: githubrelease
+    spec:
+      owner: yt-dlp
+      repository: yt-dlp
+      versionfilter:
+        kind: latest
+    transformers:
+      - findsubmatch:
+          pattern: '(\d+\.\d+\.\d+)'
+          captureindex: 1
+
+targets:
+  yt-dlp_version:
+    name: 'update yt-dlp to {{ source "yt-dlp" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: yt-dlp
+    disableconditions: true
+    spec:
+      file: PACKAGING/yt-dlp/DEBIAN/control
+      matchpattern: '(Version: )%%YT_DLP_VERSION%%'
+      replacepattern: '${1}{{ source "yt-dlp" }}'
