@@ -28,6 +28,9 @@ targets:
       file: bin-linux.urls.list
       matchpattern: '(vrana/adminer/releases/download/v)[\d.]+'
       replacepattern: '${1}{{ source "adminer" }}'
+    pullrequest:
+      assignees:
+        - nodiscc
   adminer_filename:
     name: 'update adminer to {{ source "adminer" }}'
     kind: file
@@ -38,6 +41,9 @@ targets:
       file: bin-linux.urls.list
       matchpattern: '(adminer-)([\d.]+)\.'
       replacepattern: '${1}{{ source "adminer" }}.'
+    pullrequest:
+      assignees:
+        - nodiscc
 
 actions:
   pr:

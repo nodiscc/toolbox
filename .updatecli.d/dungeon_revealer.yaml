@@ -28,6 +28,9 @@ targets:
       file: bin-linux.urls.list
       matchpattern: '(dungeon-revealer/dungeon-revealer/releases/download/v)[\d.]+'
       replacepattern: '${1}{{ source "dungeon_revealer" }}'
+    pullrequest:
+      assignees:
+        - nodiscc
   dungeon_revealer_filename:
     name: 'update dungeon-revealer to {{ source "dungeon_revealer" }}'
     kind: file
@@ -38,6 +41,9 @@ targets:
       file: bin-linux.urls.list
       matchpattern: '(dungeon-revealer-linux-x64-v)([\d.]+)\.'
       replacepattern: '${1}{{ source "dungeon_revealer" }}.'
+    pullrequest:
+      assignees:
+        - nodiscc
 
 actions:
   pr:

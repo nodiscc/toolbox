@@ -24,6 +24,9 @@ targets:
       file: bin-linux.urls.list
       matchpattern: '(anthonyraymond/joal/releases/download/)[\d.]+'
       replacepattern: '${1}{{ source "joal" }}'
+    pullrequest:
+      assignees:
+        - nodiscc
 
 actions:
   pr:

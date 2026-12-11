@@ -28,6 +28,9 @@ targets:
       file: bin-linux.urls.list
       matchpattern: '(croc/releases/download/v)[\d.]+'
       replacepattern: '${1}{{ source "croc" }}'
+    pullrequest:
+      assignees:
+        - nodiscc
   croc_filename:
     name: 'update croc to {{ source "croc" }}'
     kind: file
@@ -38,6 +41,9 @@ targets:
       file: bin-linux.urls.list
       matchpattern: '(croc_v)[\d.]+'
       replacepattern: '${1}{{ source "croc" }}'
+    pullrequest:
+      assignees:
+        - nodiscc
 
 actions:
   pr:

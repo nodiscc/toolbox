@@ -26,6 +26,9 @@ targets:
       file: bin-linux.urls.list
       matchpattern: '(BIRSAx2/mdcat/releases/download/mdcat-)[\d.]+'
       replacepattern: '${1}{{ source "mdcat" }}'
+    pullrequest:
+      assignees:
+        - nodiscc
   mdcat_filename:
     name: 'update mdcat to {{ source "mdcat" }}'
     kind: file
@@ -36,6 +39,9 @@ targets:
       file: bin-linux.urls.list
       matchpattern: '(mdcat-)[\d.]+'
       replacepattern: '${1}{{ source "mdcat" }}'
+    pullrequest:
+      assignees:
+        - nodiscc
 
 actions:
   pr:

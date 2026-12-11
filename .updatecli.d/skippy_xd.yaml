@@ -28,6 +28,9 @@ targets:
       file: bin-linux.urls.list
       matchpattern: '(felixfung/skippy-xd/releases/download/v)[\d.]+'
       replacepattern: '${1}{{ source "skippy_xd" }}'
+    pullrequest:
+      assignees:
+        - nodiscc
   skippy_xd_filename:
     name: 'update skippy-xd to {{ source "skippy_xd" }}'
     kind: file
@@ -38,6 +41,9 @@ targets:
       file: bin-linux.urls.list
       matchpattern: '(skippy-xd_)[\d.-]+'
       replacepattern: '${1}{{ source "skippy_xd" }}'
+    pullrequest:
+      assignees:
+        - nodiscc
 
 actions:
   pr:

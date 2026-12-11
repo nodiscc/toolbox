@@ -28,6 +28,9 @@ targets:
       file: bin-linux.urls.list
       matchpattern: '(AlexsJones/llmfit/releases/download/v)[\d.]+'
       replacepattern: '${1}{{ source "llmfit" }}'
+    pullrequest:
+      assignees:
+        - nodiscc
   llmfit_filename:
     name: 'update llmfit to {{ source "llmfit" }}'
     kind: file
@@ -38,6 +41,9 @@ targets:
       file: bin-linux.urls.list
       matchpattern: '(llmfit-v)[\d.]+'
       replacepattern: '${1}{{ source "llmfit" }}'
+    pullrequest:
+      assignees:
+        - nodiscc
 
 actions:
   pr:

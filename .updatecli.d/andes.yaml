@@ -28,6 +28,9 @@ targets:
       file: bin-linux.urls.list
       matchpattern: '(artfwo/andes/releases/download/v)[\d.]+'
       replacepattern: '${1}{{ source "andes" }}'
+    pullrequest:
+      assignees:
+        - nodiscc
   andes_filename:
     name: 'update andes to {{ source "andes" }}'
     kind: file
@@ -38,6 +41,9 @@ targets:
       file: bin-linux.urls.list
       matchpattern: '(Andes1-)[\d.]+'
       replacepattern: '${1}{{ source "andes" }}'
+    pullrequest:
+      assignees:
+        - nodiscc
 
 actions:
   pr:

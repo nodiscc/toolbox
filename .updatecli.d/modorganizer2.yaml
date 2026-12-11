@@ -24,6 +24,9 @@ targets:
       file: bin-linux.urls.list
       matchpattern: '(Furglitch/modorganizer2-linux-installer/releases/download/)[\d.]+'
       replacepattern: '${1}{{ source "modorganizer2" }}'
+    pullrequest:
+      assignees:
+        - nodiscc
 
 actions:
   pr:

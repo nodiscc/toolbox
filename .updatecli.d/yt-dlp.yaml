@@ -26,3 +26,6 @@ targets:
       file: PACKAGING/yt-dlp/DEBIAN/control
       matchpattern: '(Version: )%%YT_DLP_VERSION%%'
       replacepattern: '${1}{{ source "yt-dlp" }}'
+    pullrequest:
+      assignees:
+        - nodiscc

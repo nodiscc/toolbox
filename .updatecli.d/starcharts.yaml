@@ -28,6 +28,9 @@ targets:
       file: bin-linux.urls.list
       matchpattern: '(caarlos0/starcharts/releases/download/v)[\d.]+'
       replacepattern: '${1}{{ source "starcharts" }}'
+    pullrequest:
+      assignees:
+        - nodiscc
   starcharts_filename:
     name: 'update starcharts to {{ source "starcharts" }}'
     kind: file
@@ -38,6 +41,9 @@ targets:
       file: bin-linux.urls.list
       matchpattern: '(starcharts_)[\d.]+'
       replacepattern: '${1}{{ source "starcharts" }}'
+    pullrequest:
+      assignees:
+        - nodiscc
 
 actions:
   pr:

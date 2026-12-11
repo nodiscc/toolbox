@@ -28,6 +28,9 @@ targets:
       file: bin-linux.urls.list
       matchpattern: '(scrubbbbs/cbird/releases/download/v)[\d.]+'
       replacepattern: '${1}{{ source "cbird" }}'
+    pullrequest:
+      assignees:
+        - nodiscc
   cbird_filename:
     name: 'update cbird to {{ source "cbird" }}'
     kind: file
@@ -38,6 +41,9 @@ targets:
       file: bin-linux.urls.list
       matchpattern: '(cbird-linux-)[\d.]+'
       replacepattern: '${1}{{ source "cbird" }}'
+    pullrequest:
+      assignees:
+        - nodiscc
 
 actions:
   pr:

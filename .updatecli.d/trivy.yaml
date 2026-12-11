@@ -28,6 +28,9 @@ targets:
       file: bin-linux.urls.list
       matchpattern: '(trivy/releases/download/v)[\d.]+'
       replacepattern: '${1}{{ source "trivy" }}'
+    pullrequest:
+      assignees:
+        - nodiscc
   trivy_filename:
     name: 'update trivy to {{ source "trivy" }}'
     kind: file
@@ -38,6 +41,9 @@ targets:
       file: bin-linux.urls.list
       matchpattern: '(trivy_)[\d.]+'
       replacepattern: '${1}{{ source "trivy" }}'
+    pullrequest:
+      assignees:
+        - nodiscc
 
 actions:
   pr:

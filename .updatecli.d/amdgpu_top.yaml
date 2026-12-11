@@ -28,6 +28,9 @@ targets:
       file: bin-linux.urls.list
       matchpattern: '(amdgpu_top/releases/download/v)[\d.]+'
       replacepattern: '${1}{{ source "amdgpu_top" }}'
+    pullrequest:
+      assignees:
+        - nodiscc
   amdgpu_top_filename:
     name: 'update amdgpu_top to {{ source "amdgpu_top" }}'
     kind: file
@@ -38,6 +41,9 @@ targets:
       file: bin-linux.urls.list
       matchpattern: '(amdgpu_top-)[\d.]+'
       replacepattern: '${1}{{ source "amdgpu_top" }}'
+    pullrequest:
+      assignees:
+        - nodiscc
 
 actions:
   pr:

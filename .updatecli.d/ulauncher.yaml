@@ -24,6 +24,9 @@ targets:
       file: bin-linux.urls.list
       matchpattern: '(Ulauncher/Ulauncher/releases/download/)[\d.]+'
       replacepattern: '${1}{{ source "ulauncher" }}'
+    pullrequest:
+      assignees:
+        - nodiscc
   ulauncher_filename:
     name: 'update Ulauncher to {{ source "ulauncher" }}'
     kind: file
@@ -34,6 +37,9 @@ targets:
       file: bin-linux.urls.list
       matchpattern: '(ulauncher_)[\d.]+'
       replacepattern: '${1}{{ source "ulauncher" }}'
+    pullrequest:
+      assignees:
+        - nodiscc
 
 actions:
   pr:
