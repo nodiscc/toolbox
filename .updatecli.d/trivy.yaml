@@ -1,0 +1,33 @@
+name: "Update trivy"
+pipelineid: bin_linux_trivy
+
+sources:
+  trivy:
+    name: Get latest trivy version from GitHub releases
+    kind: githubrelease
+    spec:
+      owner: aquasecurity
+      repository: trivy
+      versionfilter:
+        kind: semver
+        pattern: '*'
+
+targets:
+  trivy_urls:
+    name: 'update trivy to {{ source "trivy" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: trivy
+    disableconditions: true
+    spec:
+      file: bin-linux.urls.list
+      matchpattern: '(trivy_)[\d.]+'
+      replacepattern: '${1}{{ source "trivy" }}'
+
+actions:
+  pr:
+    scmid: updatecli
+    kind: gitea/pullrequest
+    title: 'deps: update trivy to {{ source "trivy" }}'
+    reviewers:
+      - nodiscc
