@@ -18,7 +18,6 @@ Less-maintained, experimental or project-specific ansible [roles](roles/).
 - [planarally](roles/planarally) - virtual tabletop (VTT)
 - [proxmox](roles/proxmox) - Proxmox VE hypervisor configuration
 - [pulseaudio](roles/pulseaudio) - local network sound server
-- [rocketchat](roles/rocketchat) - instant messaging & communication platform
 - [rss2email](roles/rss2email) - receive RSS feeds by email
 - [rss_bridge](roles/rss_bridge) - generate RSS feeds for websites missing them
 - [stirlingpdf](roles/stirlingpdf) - PDF manipulation tools
@@ -59,7 +58,6 @@ ansible-galaxy collection install -r requirements.yml
    - nodiscc.toolbox.valheim_server
    - nodiscc.toolbox.icecast
    - nodiscc.toolbox.rss_bridge
-   - nodiscc.toolbox.rocketchat
    - nodiscc.toolbox.proxmox
    - nodiscc.toolbox.znc
    - nodiscc.toolbox.homepage_extra_icons
