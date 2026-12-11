@@ -1,0 +1,48 @@
+name: "Update skippy-xd"
+pipelineid: bin_linux_skippy_xd
+
+sources:
+  skippy_xd:
+    name: Get latest skippy-xd version from GitHub releases
+    kind: githubrelease
+    spec:
+      owner: felixfung
+      repository: skippy-xd
+      token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
+      versionfilter:
+        kind: semver
+        pattern: '*'
+    transformers:
+      - findsubmatch:
+          pattern: 'v(\d+\.\d+\.\d+)'
+          captureindex: 1
+
+targets:
+  skippy_xd_url:
+    name: 'update skippy-xd to {{ source "skippy_xd" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: skippy_xd
+    disableconditions: true
+    spec:
+      file: bin-linux.urls.list
+      matchpattern: '(felixfung/skippy-xd/releases/download/v)[\d.]+'
+      replacepattern: '${1}{{ source "skippy_xd" }}'
+  skippy_xd_filename:
+    name: 'update skippy-xd to {{ source "skippy_xd" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: skippy_xd
+    disableconditions: true
+    spec:
+      file: bin-linux.urls.list
+      matchpattern: '(skippy-xd-)[\d.]+'
+      replacepattern: '${1}{{ source "skippy_xd" }}'
+
+actions:
+  pr:
+    scmid: updatecli
+    kind: gitea/pullrequest
+    title: 'deps: update skippy-xd to {{ source "skippy_xd" }}'
+    reviewers:
+      - nodiscc
