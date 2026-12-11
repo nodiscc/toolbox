@@ -15,7 +15,7 @@ sources:
 
 targets:
   logseq_url:
-    name: 'update logseq URL to {{ source "logseq" }}'
+    name: 'update logseq to {{ source "logseq" }}'
     kind: file
     scmid: updatecli
     sourceid: logseq
@@ -25,7 +25,7 @@ targets:
       matchpattern: '(logseq/releases/download/)[\d.]+'
       replacepattern: '${1}{{ source "logseq" }}'
   logseq_filename:
-    name: 'update logseq filename to {{ source "logseq" }}'
+    name: 'update logseq to {{ source "logseq" }}'
     kind: file
     scmid: updatecli
     sourceid: logseq

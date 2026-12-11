@@ -19,7 +19,7 @@ sources:
 
 targets:
   linuxwave_url:
-    name: 'update linuxwave URL to {{ source "linuxwave" }}'
+    name: 'update linuxwave to {{ source "linuxwave" }}'
     kind: file
     scmid: updatecli
     sourceid: linuxwave
@@ -29,7 +29,7 @@ targets:
       matchpattern: '(orhun/linuxwave/releases/download/v)[\d.]+'
       replacepattern: '${1}{{ source "linuxwave" }}'
   linuxwave_filename:
-    name: 'update linuxwave filename to {{ source "linuxwave" }}'
+    name: 'update linuxwave to {{ source "linuxwave" }}'
     kind: file
     scmid: updatecli
     sourceid: linuxwave

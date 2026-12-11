@@ -19,7 +19,7 @@ sources:
 
 targets:
   fdroidcl_url:
-    name: 'update fdroidcl URL to {{ source "fdroidcl" }}'
+    name: 'update fdroidcl to {{ source "fdroidcl" }}'
     kind: file
     scmid: updatecli
     sourceid: fdroidcl
@@ -29,7 +29,7 @@ targets:
       matchpattern: '(fdroidcl/releases/download/v)[\d.]+'
       replacepattern: '${1}{{ source "fdroidcl" }}'
   fdroidcl_filename:
-    name: 'update fdroidcl filename to {{ source "fdroidcl" }}'
+    name: 'update fdroidcl to {{ source "fdroidcl" }}'
     kind: file
     scmid: updatecli
     sourceid: fdroidcl

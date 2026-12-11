@@ -19,7 +19,7 @@ sources:
 
 targets:
   cbird_url:
-    name: 'update cbird URL to {{ source "cbird" }}'
+    name: 'update cbird to {{ source "cbird" }}'
     kind: file
     scmid: updatecli
     sourceid: cbird
@@ -29,7 +29,7 @@ targets:
       matchpattern: '(scrubbbbs/cbird/releases/download/v)[\d.]+'
       replacepattern: '${1}{{ source "cbird" }}'
   cbird_filename:
-    name: 'update cbird filename to {{ source "cbird" }}'
+    name: 'update cbird to {{ source "cbird" }}'
     kind: file
     scmid: updatecli
     sourceid: cbird

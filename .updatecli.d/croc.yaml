@@ -19,7 +19,7 @@ sources:
 
 targets:
   croc_url:
-    name: 'update croc URL to {{ source "croc" }}'
+    name: 'update croc to {{ source "croc" }}'
     kind: file
     scmid: updatecli
     sourceid: croc
@@ -29,7 +29,7 @@ targets:
       matchpattern: '(croc/releases/download/v)[\d.]+'
       replacepattern: '${1}{{ source "croc" }}'
   croc_filename:
-    name: 'update croc filename to {{ source "croc" }}'
+    name: 'update croc to {{ source "croc" }}'
     kind: file
     scmid: updatecli
     sourceid: croc

@@ -19,7 +19,7 @@ sources:
 
 targets:
   trivy_url:
-    name: 'update trivy URL to {{ source "trivy" }}'
+    name: 'update trivy to {{ source "trivy" }}'
     kind: file
     scmid: updatecli
     sourceid: trivy
@@ -29,7 +29,7 @@ targets:
       matchpattern: '(trivy/releases/download/v)[\d.]+'
       replacepattern: '${1}{{ source "trivy" }}'
   trivy_filename:
-    name: 'update trivy filename to {{ source "trivy" }}'
+    name: 'update trivy to {{ source "trivy" }}'
     kind: file
     scmid: updatecli
     sourceid: trivy

@@ -19,7 +19,7 @@ sources:
 
 targets:
   upscayl_url:
-    name: 'update upscayl URL to {{ source "upscayl" }}'
+    name: 'update upscayl to {{ source "upscayl" }}'
     kind: file
     scmid: updatecli
     sourceid: upscayl
@@ -29,7 +29,7 @@ targets:
       matchpattern: '(upscayl/releases/download/v)[\d.]+'
       replacepattern: '${1}{{ source "upscayl" }}'
   upscayl_filename:
-    name: 'update upscayl filename to {{ source "upscayl" }}'
+    name: 'update upscayl to {{ source "upscayl" }}'
     kind: file
     scmid: updatecli
     sourceid: upscayl

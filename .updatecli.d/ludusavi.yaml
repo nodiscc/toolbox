@@ -19,7 +19,7 @@ sources:
 
 targets:
   ludusavi_url:
-    name: 'update ludusavi URL to {{ source "ludusavi" }}'
+    name: 'update ludusavi to {{ source "ludusavi" }}'
     kind: file
     scmid: updatecli
     sourceid: ludusavi
@@ -29,7 +29,7 @@ targets:
       matchpattern: '(ludusavi/releases/download/v)[\d.]+'
       replacepattern: '${1}{{ source "ludusavi" }}'
   ludusavi_filename:
-    name: 'update ludusavi filename to {{ source "ludusavi" }}'
+    name: 'update ludusavi to {{ source "ludusavi" }}'
     kind: file
     scmid: updatecli
     sourceid: ludusavi

@@ -19,7 +19,7 @@ sources:
 
 targets:
   snitch_url:
-    name: 'update snitch URL to {{ source "snitch" }}'
+    name: 'update snitch to {{ source "snitch" }}'
     kind: file
     scmid: updatecli
     sourceid: snitch
@@ -29,7 +29,7 @@ targets:
       matchpattern: '(karol-broda/snitch/releases/download/v)[\d.]+'
       replacepattern: '${1}{{ source "snitch" }}'
   snitch_filename:
-    name: 'update snitch filename to {{ source "snitch" }}'
+    name: 'update snitch to {{ source "snitch" }}'
     kind: file
     scmid: updatecli
     sourceid: snitch

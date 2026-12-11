@@ -19,7 +19,7 @@ sources:
 
 targets:
   vhs_url:
-    name: 'update vhs URL to {{ source "vhs" }}'
+    name: 'update vhs to {{ source "vhs" }}'
     kind: file
     scmid: updatecli
     sourceid: vhs
@@ -29,7 +29,7 @@ targets:
       matchpattern: '(vhs/releases/download/v)[\d.]+'
       replacepattern: '${1}{{ source "vhs" }}'
   vhs_filename:
-    name: 'update vhs filename to {{ source "vhs" }}'
+    name: 'update vhs to {{ source "vhs" }}'
     kind: file
     scmid: updatecli
     sourceid: vhs

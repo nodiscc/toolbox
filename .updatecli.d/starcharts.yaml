@@ -19,7 +19,7 @@ sources:
 
 targets:
   starcharts_url:
-    name: 'update starcharts URL to {{ source "starcharts" }}'
+    name: 'update starcharts to {{ source "starcharts" }}'
     kind: file
     scmid: updatecli
     sourceid: starcharts
@@ -29,7 +29,7 @@ targets:
       matchpattern: '(caarlos0/starcharts/releases/download/v)[\d.]+'
       replacepattern: '${1}{{ source "starcharts" }}'
   starcharts_filename:
-    name: 'update starcharts filename to {{ source "starcharts" }}'
+    name: 'update starcharts to {{ source "starcharts" }}'
     kind: file
     scmid: updatecli
     sourceid: starcharts

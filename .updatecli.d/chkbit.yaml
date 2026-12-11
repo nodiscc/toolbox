@@ -19,7 +19,7 @@ sources:
 
 targets:
   chkbit_url:
-    name: 'update chkbit URL to {{ source "chkbit" }}'
+    name: 'update chkbit to {{ source "chkbit" }}'
     kind: file
     scmid: updatecli
     sourceid: chkbit

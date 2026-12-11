@@ -19,7 +19,7 @@ sources:
 
 targets:
   losslesscut_url:
-    name: 'update lossless-cut URL to {{ source "losslesscut" }}'
+    name: 'update lossless-cut to {{ source "losslesscut" }}'
     kind: file
     scmid: updatecli
     sourceid: losslesscut

@@ -15,7 +15,7 @@ sources:
 
 targets:
   czkawka_gui:
-    name: 'update czkawka GUI to {{ source "czkawka" }}'
+    name: 'update czkawka to {{ source "czkawka" }}'
     kind: file
     scmid: updatecli
     sourceid: czkawka
@@ -25,7 +25,7 @@ targets:
       matchpattern: '(czkawka/releases/download/)[\d.]+'
       replacepattern: '${1}{{ source "czkawka" }}'
   czkawka_cli:
-    name: 'update czkawka CLI to {{ source "czkawka" }}'
+    name: 'update czkawka to {{ source "czkawka" }}'
     kind: file
     scmid: updatecli
     sourceid: czkawka

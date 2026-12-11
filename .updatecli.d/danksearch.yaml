@@ -19,7 +19,7 @@ sources:
 
 targets:
   danksearch_url:
-    name: 'update danksearch URL to {{ source "danksearch" }}'
+    name: 'update danksearch to {{ source "danksearch" }}'
     kind: file
     scmid: updatecli
     sourceid: danksearch

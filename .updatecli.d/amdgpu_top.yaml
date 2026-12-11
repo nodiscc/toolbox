@@ -19,7 +19,7 @@ sources:
 
 targets:
   amdgpu_top_url:
-    name: 'update amdgpu_top URL to {{ source "amdgpu_top" }}'
+    name: 'update amdgpu_top to {{ source "amdgpu_top" }}'
     kind: file
     scmid: updatecli
     sourceid: amdgpu_top
@@ -29,7 +29,7 @@ targets:
       matchpattern: '(amdgpu_top/releases/download/v)[\d.]+'
       replacepattern: '${1}{{ source "amdgpu_top" }}'
   amdgpu_top_filename:
-    name: 'update amdgpu_top filename to {{ source "amdgpu_top" }}'
+    name: 'update amdgpu_top to {{ source "amdgpu_top" }}'
     kind: file
     scmid: updatecli
     sourceid: amdgpu_top

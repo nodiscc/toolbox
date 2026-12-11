@@ -19,7 +19,7 @@ sources:
 
 targets:
   glab_url:
-    name: 'update glab URL to {{ source "glab" }}'
+    name: 'update glab to {{ source "glab" }}'
     kind: file
     scmid: updatecli
     sourceid: glab
@@ -29,7 +29,7 @@ targets:
       matchpattern: '(glab/releases/download/v)[\d.]+'
       replacepattern: '${1}{{ source "glab" }}'
   glab_filename:
-    name: 'update glab filename to {{ source "glab" }}'
+    name: 'update glab to {{ source "glab" }}'
     kind: file
     scmid: updatecli
     sourceid: glab

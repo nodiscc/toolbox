@@ -19,7 +19,7 @@ sources:
 
 targets:
   dgop_url:
-    name: 'update dgop URL to {{ source "dgop" }}'
+    name: 'update dgop to {{ source "dgop" }}'
     kind: file
     scmid: updatecli
     sourceid: dgop

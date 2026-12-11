@@ -19,7 +19,7 @@ sources:
 
 targets:
   systemd_pilot_url:
-    name: 'update systemd-pilot URL to {{ source "systemd_pilot" }}'
+    name: 'update systemd-pilot to {{ source "systemd_pilot" }}'
     kind: file
     scmid: updatecli
     sourceid: systemd_pilot

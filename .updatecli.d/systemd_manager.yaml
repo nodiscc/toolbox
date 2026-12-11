@@ -19,7 +19,7 @@ sources:
 
 targets:
   systemd_manager_url:
-    name: 'update systemd-manager-tui URL to {{ source "systemd_manager" }}'
+    name: 'update systemd-manager-tui to {{ source "systemd_manager" }}'
     kind: file
     scmid: updatecli
     sourceid: systemd_manager

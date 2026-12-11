@@ -19,7 +19,7 @@ sources:
 
 targets:
   protonup_url:
-    name: 'update ProtonUp-Qt URL to {{ source "protonup" }}'
+    name: 'update ProtonUp-Qt to {{ source "protonup" }}'
     kind: file
     scmid: updatecli
     sourceid: protonup
@@ -29,7 +29,7 @@ targets:
       matchpattern: '(ProtonUp-Qt/releases/download/v)[\d.]+'
       replacepattern: '${1}{{ source "protonup" }}'
   protonup_filename:
-    name: 'update ProtonUp-Qt filename to {{ source "protonup" }}'
+    name: 'update ProtonUp-Qt to {{ source "protonup" }}'
     kind: file
     scmid: updatecli
     sourceid: protonup
