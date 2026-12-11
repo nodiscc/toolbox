@@ -1,0 +1,40 @@
+name: "Update mdcat"
+pipelineid: bin_linux_mdcat
+
+sources:
+  mdcat:
+    name: Get latest mdcat version from GitHub releases
+    kind: shell
+    command: curl -s "https://api.github.com/repos/BIRSAx2/mdcat/releases" | grep '"tag_name"' | sed -E 's/.*"([^"]+)".*/\1/' | grep '^mdcat-' | sort -V | tail -1 | sed 's/^mdcat-//'
+    transformers:
+      - trimspace
+
+targets:
+  mdcat_url:
+    name: 'update mdcat to {{ source "mdcat" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: mdcat
+    disableconditions: true
+    spec:
+      file: bin-linux.urls.list
+      matchpattern: '(BIRSAx2/mdcat/releases/download/mdcat-)[\d.]+'
+      replacepattern: '${1}{{ source "mdcat" }}'
+  mdcat_filename:
+    name: 'update mdcat to {{ source "mdcat" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: mdcat
+    disableconditions: true
+    spec:
+      file: bin-linux.urls.list
+      matchpattern: '(mdcat-)[\d.]+'
+      replacepattern: '${1}{{ source "mdcat" }}'
+
+actions:
+  pr:
+    scmid: updatecli
+    kind: gitea/pullrequest
+    title: 'deps: update mdcat to {{ source "mdcat" }}'
+    reviewers:
+      - nodiscc
