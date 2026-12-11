@@ -15,7 +15,6 @@ Less-maintained, experimental or project-specific ansible [roles](roles/).
 - [mariadb](roles/mariadb) - MariaDB database engine
 - [netdata](roles/netdata) - lightweight, real-time monitoring and alerting system
 - [nfs_server](roles/nfs_server) - NFS file server
-- [ollama](roles/ollama) - Large Language Model (LLM) runner and web interface
 - [planarally](roles/planarally) - virtual tabletop (VTT)
 - [proxmox](roles/proxmox) - Proxmox VE hypervisor configuration
 - [pulseaudio](roles/pulseaudio) - local network sound server
