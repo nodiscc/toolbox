@@ -1,0 +1,48 @@
+name: "Update llmfit"
+pipelineid: bin_linux_llmfit
+
+sources:
+  llmfit:
+    name: Get latest llmfit version from GitHub releases
+    kind: githubrelease
+    spec:
+      owner: AlexsJones
+      repository: llmfit
+      token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
+      versionfilter:
+        kind: semver
+        pattern: '*'
+    transformers:
+      - findsubmatch:
+          pattern: 'v(\d+\.\d+\.\d+)'
+          captureindex: 1
+
+targets:
+  llmfit_url:
+    name: 'update llmfit to {{ source "llmfit" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: llmfit
+    disableconditions: true
+    spec:
+      file: bin-linux.urls.list
+      matchpattern: '(AlexsJones/llmfit/releases/download/v)[\d.]+'
+      replacepattern: '${1}{{ source "llmfit" }}'
+  llmfit_filename:
+    name: 'update llmfit to {{ source "llmfit" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: llmfit
+    disableconditions: true
+    spec:
+      file: bin-linux.urls.list
+      matchpattern: '(llmfit-v)[\d.]+'
+      replacepattern: '${1}{{ source "llmfit" }}'
+
+actions:
+  pr:
+    scmid: updatecli
+    kind: gitea/pullrequest
+    title: 'deps: update llmfit to {{ source "llmfit" }}'
+    reviewers:
+      - nodiscc
