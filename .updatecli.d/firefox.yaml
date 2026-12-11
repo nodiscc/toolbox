@@ -1,0 +1,33 @@
+name: "Update Firefox"
+pipelineid: bin_linux_firefox
+
+sources:
+  firefox:
+    name: Get latest stable Firefox version from Mozilla CDN
+    kind: shell
+    spec:
+      command: >-
+        curl -sL https://download-installer.cdn.mozilla.net/pub/firefox/releases/
+        | sed -n 's|.*href="/pub/firefox/releases/\([^/]*\)/".*|\1|p'
+        | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$'
+        | sort -V | tail -1
+
+targets:
+  firefox_urls:
+    name: 'update Firefox to {{ source "firefox" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: firefox
+    disableconditions: true
+    spec:
+      file: bin-linux.urls.list
+      matchpattern: '(firefox/releases/|firefox-)\d+(?:\.\d+)*'
+      replacepattern: '${1}{{ source "firefox" }}'
+
+actions:
+  pr:
+    scmid: updatecli
+    kind: github/pullrequest
+    title: 'deps: update Firefox to {{ source "firefox" }}'
+    reviewers:
+      - nodiscc

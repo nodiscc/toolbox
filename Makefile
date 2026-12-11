@@ -58,6 +58,18 @@ clean:
 	cd ARCHIVE/ANSIBLE-COLLECTION/ && make clean
 	rm -rf .venv/
 
+UPDATECLI_VERSION = 0.125.0
+
+.PHONY: install_updatecli
+install_updatecli:
+	wget -q --continue https://github.com/updatecli/updatecli/releases/download/v$(UPDATECLI_VERSION)/updatecli_Linux_x86_64.tar.gz
+	tar -xzf updatecli_Linux_x86_64.tar.gz updatecli
+	rm updatecli_Linux_x86_64.tar.gz
+
+.PHONY: test_updatecli
+test_updatecli: install_updatecli
+	./updatecli pipeline apply --config .updatecli.d/ --clean-git-branches=true
+
 update-mirrors:
 	git add bin*.urls.list
 	git commit -m "update mirrors"
