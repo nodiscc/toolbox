@@ -27,7 +27,7 @@ targets:
 actions:
   pr:
     scmid: updatecli
-    kind: github/pullrequest
+    kind: gitea/pullrequest
     title: 'deps: update Firefox to {{ source "firefox" }}'
     reviewers:
       - nodiscc
