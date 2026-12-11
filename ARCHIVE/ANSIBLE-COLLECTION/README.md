@@ -13,7 +13,6 @@ Less-maintained, experimental or project-specific ansible [roles](roles/).
 - [k8s](roles/k8s) - Container management platform/orchestrator
 - [lynis](roles/lynis) - lynis security audit tool
 - [mariadb](roles/mariadb) - MariaDB database engine
-- [netdata](roles/netdata) - lightweight, real-time monitoring and alerting system
 - [nfs_server](roles/nfs_server) - NFS file server
 - [planarally](roles/planarally) - virtual tabletop (VTT)
 - [proxmox](roles/proxmox) - Proxmox VE hypervisor configuration
@@ -54,7 +53,6 @@ ansible-galaxy collection install -r requirements.yml
    - nodiscc.toolbox.mariadb
    - nodiscc.toolbox.reverse_ssh_tunnel
    - nodiscc.toolbox.nfs_server
-   - nodiscc.toolbox.netdata
    - nodiscc.toolbox.valheim_server
    - nodiscc.toolbox.icecast
    - nodiscc.toolbox.rss_bridge
