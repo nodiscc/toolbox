@@ -1,3 +1,5 @@
+# Requires Gitea secret: UPDATECLI_TOKEN (PAT with 'repo' scope)
+# GITEA_SERVER and GITEA_REPOSITORY are provided automatically by Gitea Actions
 name: Update dependencies
 on:
   schedule:
