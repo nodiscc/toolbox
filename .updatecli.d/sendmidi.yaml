@@ -1,0 +1,44 @@
+name: "Update SendMIDI"
+pipelineid: bin_linux_sendmidi
+
+sources:
+  sendmidi:
+    name: Get latest SendMIDI version from GitHub releases
+    kind: githubrelease
+    spec:
+      owner: gbevin
+      repository: SendMIDI
+      token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
+      versionfilter:
+        kind: semver
+        pattern: '*'
+
+targets:
+  sendmidi_url:
+    name: 'update SendMIDI to {{ source "sendmidi" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: sendmidi
+    disableconditions: true
+    spec:
+      file: bin-linux.urls.list
+      matchpattern: '(gbevin/SendMIDI/releases/download/)[\d.]+'
+      replacepattern: '${1}{{ source "sendmidi" }}'
+  sendmidi_filename:
+    name: 'update SendMIDI to {{ source "sendmidi" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: sendmidi
+    disableconditions: true
+    spec:
+      file: bin-linux.urls.list
+      matchpattern: '(sendmidi-linux-)[\d.]+'
+      replacepattern: '${1}{{ source "sendmidi" }}'
+
+actions:
+  pr:
+    scmid: updatecli
+    kind: gitea/pullrequest
+    title: 'deps: update SendMIDI to {{ source "sendmidi" }}'
+    reviewers:
+      - nodiscc
