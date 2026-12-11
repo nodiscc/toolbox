@@ -3,9 +3,9 @@ scms:
     kind: gitea
     spec:
       branch: master
-      url: {{ requiredEnv "GITEA_SERVER" }}
-      owner: {{ requiredEnv "GITEA_REPOSITORY" | splitList "/" | first }}
-      repository: {{ requiredEnv "GITEA_REPOSITORY" | splitList "/" | last }}
+      url: {{ requiredEnv "GITHUB_SERVER_URL" }}
+      owner: {{ requiredEnv "GITHUB_REPOSITORY" | splitList "/" | first }}
+      repository: {{ requiredEnv "GITHUB_REPOSITORY" | splitList "/" | last }}
       token: {{ requiredEnv "UPDATECLI_TOKEN" }}
       commitmessage:
         type: deps
