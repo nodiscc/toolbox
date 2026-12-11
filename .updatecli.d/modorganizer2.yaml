@@ -1,0 +1,34 @@
+name: "Update modorganizer2-linux-installer"
+pipelineid: bin_linux_modorganizer2
+
+sources:
+  modorganizer2:
+    name: Get latest modorganizer2-linux-installer version from GitHub releases
+    kind: githubrelease
+    spec:
+      owner: Furglitch
+      repository: modorganizer2-linux-installer
+      token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
+      versionfilter:
+        kind: semver
+        pattern: '*'
+
+targets:
+  modorganizer2_url:
+    name: 'update modorganizer2 to {{ source "modorganizer2" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: modorganizer2
+    disableconditions: true
+    spec:
+      file: bin-linux.urls.list
+      matchpattern: '(Furglitch/modorganizer2-linux-installer/releases/download/)[\d.]+'
+      replacepattern: '${1}{{ source "modorganizer2" }}'
+
+actions:
+  pr:
+    scmid: updatecli
+    kind: gitea/pullrequest
+    title: 'deps: update modorganizer2 to {{ source "modorganizer2" }}'
+    reviewers:
+      - nodiscc
