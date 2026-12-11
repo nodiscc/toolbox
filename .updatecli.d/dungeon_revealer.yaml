@@ -36,8 +36,8 @@ targets:
     disableconditions: true
     spec:
       file: bin-linux.urls.list
-      matchpattern: '(dungeon-revealer-linux-x64-v)[\d.]+'
-      replacepattern: '${1}{{ source "dungeon_revealer" }}'
+      matchpattern: '(dungeon-revealer-linux-x64-v)([\d.]+)\.'
+      replacepattern: '${1}{{ source "dungeon_revealer" }}.'
 
 actions:
   pr:
