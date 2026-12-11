@@ -4,8 +4,16 @@ pipelineid: bin_linux_mdcat
 sources:
   mdcat:
     name: Get latest mdcat version from GitHub releases
-    kind: shell
-    command: curl -s "https://api.github.com/repos/BIRSAx2/mdcat/releases" | grep '"tag_name"' | sed -E 's/.*"([^"]+)".*/\1/' | grep '^mdcat-' | sort -V | tail -1 | sed 's/^mdcat-//'
+    kind: githubrelease
+    spec:
+      owner: BIRSAx2
+      repository: mdcat
+      versionfilter:
+        kind: latest
+    transformers:
+      - findsubmatch:
+          pattern: 'mdcat-(\d+\.\d+\.\d+)'
+          captureindex: 1
 
 targets:
   mdcat_url:
