@@ -10,3 +10,4 @@ scms:
       commitmessage:
         type: deps
         hidecredit: true
+        squash: true
