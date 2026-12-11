@@ -1,5 +1,5 @@
-https://download-installer.cdn.mozilla.net/pub/firefox/releases/161.0.1/linux-x86_64/en-US/firefox-161.0.1.tar.bz2
-https://download-installer.cdn.mozilla.net/pub/firefox/releases/161.0.1/linux-x86_64/en-US/firefox-161.0.1.tar.bz2.asc
+#https://download-installer.cdn.mozilla.net/pub/firefox/releases/161.0.1/linux-x86_64/en-US/firefox-161.0.1.tar.bz2
+#https://download-installer.cdn.mozilla.net/pub/firefox/releases/161.0.1/linux-x86_64/en-US/firefox-161.0.1.tar.bz2.asc
 #https://deb.debian.org/debian/pool/main/r/retext/retext_7.0.4-1_all.deb
 #https://download.opensuse.org/repositories/home:/jgeboski/Debian_9.0/amd64/purple-facebook_20210215~e0d7732~22_amd64.deb
 #https://download.opensuse.org/repositories/home:/RockHopper/Debian_9.0/amd64/shuriken_0.5.2-2stretch1_amd64.deb
@@ -33,7 +33,7 @@ https://github.com/vrana/adminer/releases/download/v6.3.2/adminer-6.3.2.php
 #http://ftp.de.debian.org/debian/pool/main/a/alarm-clock-applet/alarm-clock-applet_0.3.4-1+b1_amd64.deb
 https://github.com/dungeon-revealer/dungeon-revealer/releases/download/v1.17.1/dungeon-revealer-linux-x64-v1.17.1.zip
 #https://codeberg.org/derat/soundalike/releases/download/v0.1.3/soundalike-0.1.3-linux-amd64.tar.gz
-https://github.com/upscayl/upscayl/releases/download/v2.15.0/upscayl-2.15.0-linux.AppImage
+#https://github.com/upscayl/upscayl/releases/download/v2.15.0/upscayl-2.15.0-linux.AppImage
 #https://github.com/0x90d/videoduplicatefinder/releases/download/3.0.x/App-linux-x64.tar.gz
 https://codeberg.org/mikf/gallery-dl/releases/download/v1.32.22/gallery-dl.bin
 https://codeberg.org/mikf/gallery-dl/releases/download/v1.32.22/gallery-dl.bin.sig
@@ -57,7 +57,7 @@ https://vcvrack.com/downloads/RackFree-2.6.6-lin-x64.zip
 #https://github.com/Jkeyuk/JDbrowser/releases/download/1.4/jdbrowser_x86_linux.tar.gz
 https://github.com/charmbracelet/vhs/releases/download/v2.0.0/vhs_2.0.0_Linux_x86_64.tar.gz
 https://github.com/Umio-Yasuno/amdgpu_top/releases/download/v0.11.5/amdgpu_top-0.11.5-x86_64-unknown-linux-gnu.tar.gz
-https://github.com/DavidoTek/ProtonUp-Qt/releases/download/v2.16.0/ProtonUp-Qt-2.16.0-x86_64.AppImage
+#https://github.com/DavidoTek/ProtonUp-Qt/releases/download/v2.16.0/ProtonUp-Qt-2.16.0-x86_64.AppImage
 https://github.com/anthonyraymond/joal/releases/download/2.1.37/joal.tar.gz
 https://github.com/caarlos0/starcharts/releases/download/v1.11.0/starcharts_1.11.0_linux_amd64.tar.gz
 https://github.com/schollz/croc/releases/download/v11.7.2/croc_v11.7.2_Linux-64bit.tar.gz
@@ -69,8 +69,8 @@ https://github.com/orhun/linuxwave/releases/download/v0.4.0/linuxwave-0.4.0-x86_
 https://github.com/orhun/linuxwave/releases/download/v0.4.0/linuxwave-0.4.0-x86_64-linux.tar.gz.sig
 https://github.com/laktak/chkbit/releases/download/v6.6.0/chkbit-linux-amd64.tar.gz
 https://github.com/scrubbbbs/cbird/releases/download/v0.8.0/cbird-linux-0.8.0-x86_64.AppImage
-https://github.com/logseq/logseq/releases/download/2.0.4/Logseq-linux-x64-2.0.4AppImage
-https://github.com/mtkennerly/ludusavi/releases/download/v0.31.0/ludusavi-v0.31.0-linux.tar.gz
+#https://github.com/logseq/logseq/releases/download/2.0.4/Logseq-linux-x64-2.0.4AppImage
+#https://github.com/mtkennerly/ludusavi/releases/download/v0.31.0/ludusavi-v0.31.0-linux.tar.gz
 #https://github.com/Librelancer/Librelancer/releases/download/2025.11/librelancer-2025.11-ubuntu-amd64.tar.gz
 https://github.com/karol-broda/snitch/releases/download/v0.2.2/snitch_0.2.2_linux_amd64.rpm
 https://github.com/nikhilunni/demucs-rs/releases/download/v0.3.5/demucs-x86_64-unknown-linux-gnu.tar.gz
