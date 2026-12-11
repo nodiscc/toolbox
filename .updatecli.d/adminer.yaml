@@ -36,8 +36,8 @@ targets:
     disableconditions: true
     spec:
       file: bin-linux.urls.list
-      matchpattern: '(adminer-)[\d.]+'
-      replacepattern: '${1}{{ source "adminer" }}'
+      matchpattern: '(adminer-)([\d.]+)\.'
+      replacepattern: '${1}{{ source "adminer" }}.'
 
 actions:
   pr:
