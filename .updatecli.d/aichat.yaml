@@ -1,0 +1,48 @@
+name: "Update aichat"
+pipelineid: bin_linux_aichat
+
+sources:
+  aichat:
+    name: Get latest aichat version from GitHub releases
+    kind: githubrelease
+    spec:
+      owner: sigoden
+      repository: aichat
+      token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
+      versionfilter:
+        kind: semver
+        pattern: '*'
+    transformers:
+      - findsubmatch:
+          pattern: 'v(\d+\.\d+\.\d+)'
+          captureindex: 1
+
+targets:
+  aichat_url:
+    name: 'update aichat URL to {{ source "aichat" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: aichat
+    disableconditions: true
+    spec:
+      file: bin-linux.urls.list
+      matchpattern: '(aichat/releases/download/v)[\d.]+'
+      replacepattern: '${1}{{ source "aichat" }}'
+  aichat_filename:
+    name: 'update aichat filename to {{ source "aichat" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: aichat
+    disableconditions: true
+    spec:
+      file: bin-linux.urls.list
+      matchpattern: '(aichat-v)[\d.]+'
+      replacepattern: '${1}{{ source "aichat" }}'
+
+actions:
+  pr:
+    scmid: updatecli
+    kind: gitea/pullrequest
+    title: 'deps: update aichat to {{ source "aichat" }}'
+    reviewers:
+      - nodiscc

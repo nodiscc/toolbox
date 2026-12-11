@@ -12,10 +12,24 @@ sources:
       versionfilter:
         kind: semver
         pattern: '*'
+    transformers:
+      - findsubmatch:
+          pattern: 'v(\d+\.\d+\.\d+)'
+          captureindex: 1
 
 targets:
-  trivy_urls:
-    name: 'update trivy to {{ source "trivy" }}'
+  trivy_url:
+    name: 'update trivy URL to {{ source "trivy" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: trivy
+    disableconditions: true
+    spec:
+      file: bin-linux.urls.list
+      matchpattern: '(trivy/releases/download/v)[\d.]+'
+      replacepattern: '${1}{{ source "trivy" }}'
+  trivy_filename:
+    name: 'update trivy filename to {{ source "trivy" }}'
     kind: file
     scmid: updatecli
     sourceid: trivy

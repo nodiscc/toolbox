@@ -1,0 +1,48 @@
+name: "Update vhs"
+pipelineid: bin_linux_vhs
+
+sources:
+  vhs:
+    name: Get latest vhs version from GitHub releases
+    kind: githubrelease
+    spec:
+      owner: charmbracelet
+      repository: vhs
+      token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
+      versionfilter:
+        kind: semver
+        pattern: '*'
+    transformers:
+      - findsubmatch:
+          pattern: 'v(\d+\.\d+\.\d+)'
+          captureindex: 1
+
+targets:
+  vhs_url:
+    name: 'update vhs URL to {{ source "vhs" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: vhs
+    disableconditions: true
+    spec:
+      file: bin-linux.urls.list
+      matchpattern: '(vhs/releases/download/v)[\d.]+'
+      replacepattern: '${1}{{ source "vhs" }}'
+  vhs_filename:
+    name: 'update vhs filename to {{ source "vhs" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: vhs
+    disableconditions: true
+    spec:
+      file: bin-linux.urls.list
+      matchpattern: '(vhs_)[\d.]+'
+      replacepattern: '${1}{{ source "vhs" }}'
+
+actions:
+  pr:
+    scmid: updatecli
+    kind: gitea/pullrequest
+    title: 'deps: update vhs to {{ source "vhs" }}'
+    reviewers:
+      - nodiscc

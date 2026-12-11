@@ -1,0 +1,48 @@
+name: "Update ludusavi"
+pipelineid: bin_linux_ludusavi
+
+sources:
+  ludusavi:
+    name: Get latest ludusavi version from GitHub releases
+    kind: githubrelease
+    spec:
+      owner: mtkennerly
+      repository: ludusavi
+      token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
+      versionfilter:
+        kind: semver
+        pattern: '*'
+    transformers:
+      - findsubmatch:
+          pattern: 'v(\d+\.\d+\.\d+)'
+          captureindex: 1
+
+targets:
+  ludusavi_url:
+    name: 'update ludusavi URL to {{ source "ludusavi" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: ludusavi
+    disableconditions: true
+    spec:
+      file: bin-linux.urls.list
+      matchpattern: '(ludusavi/releases/download/v)[\d.]+'
+      replacepattern: '${1}{{ source "ludusavi" }}'
+  ludusavi_filename:
+    name: 'update ludusavi filename to {{ source "ludusavi" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: ludusavi
+    disableconditions: true
+    spec:
+      file: bin-linux.urls.list
+      matchpattern: '(ludusavi-v)[\d.]+'
+      replacepattern: '${1}{{ source "ludusavi" }}'
+
+actions:
+  pr:
+    scmid: updatecli
+    kind: gitea/pullrequest
+    title: 'deps: update ludusavi to {{ source "ludusavi" }}'
+    reviewers:
+      - nodiscc

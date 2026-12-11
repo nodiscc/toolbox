@@ -1,0 +1,48 @@
+name: "Update croc"
+pipelineid: bin_linux_croc
+
+sources:
+  croc:
+    name: Get latest croc version from GitHub releases
+    kind: githubrelease
+    spec:
+      owner: schollz
+      repository: croc
+      token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
+      versionfilter:
+        kind: semver
+        pattern: '*'
+    transformers:
+      - findsubmatch:
+          pattern: 'v(\d+\.\d+\.\d+)'
+          captureindex: 1
+
+targets:
+  croc_url:
+    name: 'update croc URL to {{ source "croc" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: croc
+    disableconditions: true
+    spec:
+      file: bin-linux.urls.list
+      matchpattern: '(croc/releases/download/v)[\d.]+'
+      replacepattern: '${1}{{ source "croc" }}'
+  croc_filename:
+    name: 'update croc filename to {{ source "croc" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: croc
+    disableconditions: true
+    spec:
+      file: bin-linux.urls.list
+      matchpattern: '(croc_v)[\d.]+'
+      replacepattern: '${1}{{ source "croc" }}'
+
+actions:
+  pr:
+    scmid: updatecli
+    kind: gitea/pullrequest
+    title: 'deps: update croc to {{ source "croc" }}'
+    reviewers:
+      - nodiscc
