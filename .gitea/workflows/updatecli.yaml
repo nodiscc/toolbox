@@ -1,4 +1,6 @@
-# Requires Gitea secret: UPDATECLI_TOKEN (PAT with 'repo' scope)
+# Requires Gitea secrets:
+# - UPDATECLI_TOKEN: Gitea PAT with 'repo' scope (for creating PRs on Gitea)
+# - UPDATECLI_GITHUB_TOKEN: GitHub PAT with 'public_repo' scope (for reading GitHub releases)
 # GITHUB_SERVER_URL and GITHUB_REPOSITORY are provided automatically by Gitea Actions
 name: Update dependencies
 on:
@@ -28,3 +30,4 @@ jobs:
         run: make test_updatecli
         env:
           UPDATECLI_TOKEN: ${{ secrets.UPDATECLI_TOKEN }}
+          UPDATECLI_GITHUB_TOKEN: ${{ secrets.UPDATECLI_GITHUB_TOKEN }}

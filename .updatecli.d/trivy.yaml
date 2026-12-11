@@ -8,6 +8,7 @@ sources:
     spec:
       owner: aquasecurity
       repository: trivy
+      token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
       versionfilter:
         kind: semver
         pattern: '*'
