@@ -6,7 +6,7 @@ sources:
     name: Get latest webtorrent-desktop version from GitHub releases
     kind: githubrelease
     spec:
-      owner: feross
+      owner: webtorrent
       repository: webtorrent-desktop
       token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
       versionfilter:
@@ -26,7 +26,7 @@ targets:
     disableconditions: true
     spec:
       file: bin-linux.urls.list
-      matchpattern: '(feross/webtorrent-desktop/releases/download/v)[\d.]+'
+      matchpattern: '(webtorrent/webtorrent-desktop/releases/download/v)[\d.]+'
       replacepattern: '${1}{{ source "webtorrent_desktop" }}'
   webtorrent_desktop_filename:
     name: 'update webtorrent-desktop to {{ source "webtorrent_desktop" }}'
