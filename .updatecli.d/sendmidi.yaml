@@ -32,8 +32,8 @@ targets:
     disableconditions: true
     spec:
       file: bin-linux.urls.list
-      matchpattern: '(sendmidi-linux-)[\d.]+'
-      replacepattern: '${1}{{ source "sendmidi" }}'
+      matchpattern: '(sendmidi-linux-)([\d.]+)\.'
+      replacepattern: '${1}{{ source "sendmidi" }}.'
 
 actions:
   pr:
