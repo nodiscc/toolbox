@@ -348,6 +348,7 @@ def list_models(server):
             print(f"- {m.get('id', 'unknown')}")
     except requests.exceptions.RequestException as e:
         print(f"Error retrieving models: {e}")
+        sys.exit(1)
 
 def build_sources(args):
     """Build a list of (source_type, source) tuples from parsed arguments."""
@@ -540,6 +541,7 @@ def main():
 
     sources = build_sources(args)
     html_fragments = []
+    server_error = False
 
     for source_type, source in sources:
         if source_type == 'url' and ('reddit.com' in source or 'old.reddit.com' in source):
@@ -598,7 +600,11 @@ def main():
 
         except requests.exceptions.RequestException as error:
             print(f"Error communicating with llama.cpp server: {error}")
+            server_error = True
             continue
+
+    if server_error:
+        sys.exit(1)
 
     if args.html and html_fragments:
         latest_html = (
