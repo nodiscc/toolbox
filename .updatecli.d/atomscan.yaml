@@ -1,0 +1,50 @@
+name: "Update atomscan"
+pipelineid: bin_linux_atomscan
+
+sources:
+  atomscan:
+    name: Get latest atomscan version from GitHub releases
+    kind: githubrelease
+    spec:
+      owner: atomdrift-project
+      repository: scan
+      token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
+      versionfilter:
+        kind: semver
+        pattern: '*'
+    transformers:
+      - findsubmatch:
+          pattern: 'v(\d+\.\d+\.\d+)'
+          captureindex: 1
+
+targets:
+  atomscan_url:
+    name: 'update atomscan to {{ source "atomscan" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: atomscan
+    disableconditions: true
+    spec:
+      file: bin-linux.urls.list
+      matchpattern: '(scan/releases/download/v)[\d.]+'
+      replacepattern: '${1}{{ source "atomscan" }}'
+  atomscan_filename:
+    name: 'update atomscan to {{ source "atomscan" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: atomscan
+    disableconditions: true
+    spec:
+      file: bin-linux.urls.list
+      matchpattern: '(atomscan-)[\d.]+'
+      replacepattern: '${1}{{ source "atomscan" }}'
+
+actions:
+  pr:
+    scmid: updatecli
+    kind: gitea/pullrequest
+    title: 'deps: update atomscan to {{ source "atomscan" }}'
+    reviewers:
+      - nodiscc
+    assignees:
+      - nodiscc
